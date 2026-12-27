@@ -1,0 +1,364 @@
+{
+ "setup": "specialists",
+ "names": [
+  "Gemma 4 E4B"
+ ],
+ "set": "held-out",
+ "cases": [
+  {
+   "seed": 102,
+   "cause": "slow query",
+   "service": "catalogue-db",
+   "answer": {
+    "service": "gateway",
+    "cause": "provider down",
+    "reason": "The website is reporting errors when calling the gateway, but the website itself is healthy. This suggests the gateway or one of its immediate dependencies is failing."
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Metrics",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 2 2 2 2 2 2\nresponse ms: 53 54 56 56 59 58 56 56 58\nrequests/s: 92 100 107 108 106 103 99 95 93\ncpu %: 30 32 30 32 31 30 30 30 30\nmemory %: 46 45 45 46 46 45 46 46 45\nrestarts: none"
+      }
+     ],
+     "said": "The `website` service shows a consistent 2% error rate and slightly increased latency since 14:30, but its own resource utilization (CPU/Memory) remains stable. Since the website is reporting issues, the problem likely lies in one of the services it calls, such as the `gateway`. I recommend checking the metrics for the `gateway` next."
+    },
+    {
+     "who": "Logs",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:08 info: Health check ok\n14:10 info: Reloaded feature flags\n14:12 warn: Cookie without a session, starting a new one\n14:53 info: Finished scheduled clean-up"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 2% of calls failing"
+      }
+     ],
+     "said": "The `website` is failing when calling the `gateway` (2% failure rate in the last 10 minutes). The `website` logs show no immediate errors, only routine activity. Since the failure is reported at the call level, the issue likely resides within the `gateway` or one of its downstream dependencies. I suspect the `gateway` is experiencing an internal fault or a dependency failure."
+    },
+    {
+     "who": "Changes",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 2 2 2 2 2 2\nresponse ms: 53 54 56 56 59 58 56 56 58\nrequests/s: 92 100 107 108 106 103 99 95 93\ncpu %: 30 32 30 32 31 30 30 30 30\nmemory %: 46 45 45 46 46 45 46 46 45\nrestarts: none"
+      }
+     ],
+     "said": "The `website` error rate has been consistently at 2% since 14:30, with response times slightly elevated (around 58ms). The `website` service itself appears healthy, showing stable CPU and memory usage with no restarts. Since the issue is upstream, I suspect a dependency like the `gateway` or one of its downstream services is struggling. I recommend checking the metrics for the `gateway` next."
+    }
+   ],
+   "model_calls": 11
+  },
+  {
+   "seed": 106,
+   "cause": "traffic spike",
+   "service": "website",
+   "answer": {
+    "service": "catalogue",
+    "cause": "slow query",
+    "reason": "The initial failure in the website likely triggered a cascading failure, but the evidence points to the catalogue service being the initial point of failure due to issues with its dependencies."
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Metrics",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 94 94 94 95 96\nresponse ms: 52 52 54 53 466 455 467 497 521\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 31 33 30 28 99 99 99 99 99\nmemory %: 46 45 46 45 45 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 89 88 88 90 91\nresponse ms: 57 58 59 57 372 367 371 405 424\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 36 35 34 35 99 99 99 99 99\nmemory %: 41 41 41 41 40 41 40 41 40\nrestarts: none"
+      }
+     ],
+     "said": "The **website** started failing around 14:40, showing a sharp increase in errors and response times. The **gateway** is the immediate bottleneck, exhibiting high error rates and 99% CPU usage during the failure period. All services called by the gateway (login, catalogue, basket, search, checkout) appear healthy in isolation, suggesting the issue is within the gateway itself. I suspect a **traffic spike** or a **wrong setting** on the gateway is causing it to become overwhelmed."
+    },
+    {
+     "who": "Logs",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:04 warn: Deprecated call to /v1/items\n14:09 info: Reloaded feature flags\n14:16 info: Reloaded feature flags\n14:38 error: Timed out waiting for gateway\n14:38 warn: Request queue is 2251 long, load is 4.8 times normal\n14:44 warn: Request queue is 3583 long, load is 3.9 times normal\n14:48 info: Reloaded feature flags\n14:52 error: Timed out waiting for gateway\n14:52 warn: Request queue is 3708 long, load is 4.6 times normal\n14:53 error: Timed out waiting for gateway"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 63% of calls failing\ngateway calls catalogue: 68% of calls failing\ngateway calls basket: 66% of calls failing\ngateway calls search: 66% of calls failing\ngateway calls checkout: 100% of calls failing\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:41 error: login answered 500\n14:43 error: basket answered 500\n14:46 error: search answered 500\n14:46 info: Rotated log file\n14:46 warn: Retrying once after a slow response\n14:47 error: basket answered 500\n14:47 error: catalogue answered 500\n14:48 error: login answered 500\n14:48 error: search answered 500\n14:54 error: catalogue answered 500\n14:55 error: catalogue answered 500\n14:57 info: Rotated log file\n14:58 error: basket answered 500\n14:59 error: Timed out waiting for checkout"
+      },
+      {
+       "tool": "calls",
+       "service": "catalogue",
+       "result": "In the last 10 minutes\ncatalogue calls cache: 42% of calls failing\ncatalogue calls catalogue-db: 42% of calls failing\ngateway calls catalogue: 68% of calls failing"
+      }
+     ],
+     "said": "The `website` is timing out waiting for the `gateway` (e.g., 14:38, 14:52). The `gateway` is failing when calling `login`, `basket`, `search`, and `catalogue` (e.g., 14:41, 14:43). The `catalogue` service itself is showing errors when calling its dependencies, `cache` and `catalogue-db` (e.g., 14:41). I suspect a **slow query** or **disk full** issue within the `catalogue-db` is causing cascading failures up to the website."
+    },
+    {
+     "who": "Changes",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 94 94 94 95 96\nresponse ms: 52 52 54 53 466 455 467 497 521\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 31 33 30 28 99 99 99 99 99\nmemory %: 46 45 46 45 45 46 46 46 45\nrestarts: none"
+      }
+     ],
+     "said": "The `website` service experienced a critical failure starting around 14:35, with CPU spiking to 99% and the error rate jumping to 94-96%. While memory and CPU usage on the `website` itself are maxed out, the metrics don't immediately point to a simple memory leak or disk issue. Given the sudden, severe degradation, I suspect a **traffic spike** or a **wrong setting** (like a bad timeout) causing the website to hang while waiting for a dependency."
+    }
+   ],
+   "model_calls": 14
+  },
+  {
+   "seed": 110,
+   "cause": "memory leak",
+   "service": "search",
+   "answer": {
+    "service": "search",
+    "cause": "memory leak",
+    "reason": "The search service is experiencing repeated failures and restarts due to a sharp increase in memory usage, indicating a memory leak."
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Metrics",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 2 3 2 4 2\nresponse ms: 54 51 52 57 53 58 54 60 54\nrequests/s: 93 105 108 106 102 97 94 92 92\ncpu %: 29 32 30 32 32 31 29 30 28\nmemory %: 45 46 46 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 4% of calls failing"
+      }
+     ],
+     "said": "The `website` service shows a slight increase in error rate (up to 4% at 14:59) and response time (up to 60ms) over the last 10 minutes. All its metrics, including CPU and memory, appear stable. The website reports that 4% of its calls to the `gateway` are failing. I suspect the issue lies within the `gateway` service or one of its downstream dependencies."
+    },
+    {
+     "who": "Logs",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:07 info: Health check ok\n14:38 error: gateway answered 500\n14:42 warn: Clock drift of 40 ms corrected\n14:47 error: gateway answered 500\n14:48 info: Reloaded feature flags\n14:56 error: gateway answered 500\n14:58 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 11% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 4% of calls failing"
+      }
+     ],
+     "said": "The `website` started failing around 14:38, reporting 500 errors from the `gateway`. The `gateway` is showing the highest downstream failure rate (11%) when calling the `search` service. All other services called by the `gateway` (login, catalogue, basket, checkout) appear healthy. I suspect the `search` service is the root cause of the degradation."
+    },
+    {
+     "who": "Changes",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 2 3 2 4 2\nresponse ms: 54 51 52 57 53 58 54 60 54\nrequests/s: 93 105 108 106 102 97 94 92 92\ncpu %: 29 32 30 32 32 31 29 30 28\nmemory %: 45 46 46 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 2 3 2 4 2\nresponse ms: 58 56 57 66 59 67 62 71 61\nrequests/s: 93 105 108 106 102 97 94 92 92\ncpu %: 34 35 35 35 35 34 36 32 36\nmemory %: 41 41 41 41 41 40 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 1 0 0\nresponse ms: 24 24 23 24 26 24 26 23 26\nrequests/s: 65 74 75 74 71 68 66 64 65\ncpu %: 36 40 40 40 39 40 36 39 37\nmemory %: 51 51 51 51 51 51 51 50 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 7 2 8 3 9 3\nresponse ms: 49 44 50 104 58 107 73 126 72\nrequests/s: 28 32 32 32 31 29 28 28 28\ncpu %: 40 45 44 44 44 40 41 43 41\nmemory %: 56 56 56 82 60 88 66 94 66\nrestarts: 14:38, 14:47, 14:56"
+      }
+     ],
+     "said": "The **website** and **gateway** are showing increased errors and latency, but the **catalogue** and **search** services are the most concerning. The **search** service is experiencing significant spikes in errors and response times, accompanied by multiple restarts between 14:38 and 14:56, while its memory usage is climbing sharply. This suggests the **search** service itself is failing, likely due to a **memory leak** or an issue with the **search-index** it relies on."
+    }
+   ],
+   "model_calls": 14
+  },
+  {
+   "seed": 114,
+   "cause": "provider down",
+   "service": "bank-api",
+   "answer": {
+    "service": "payments",
+    "cause": "provider down",
+    "reason": "The checkout service is failing because it cannot reach the payments service, indicating an external dependency issue."
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Metrics",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 53 54 126 125 125 125 125 125 125\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 28 29 31 31 32 31 30 31 28\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 16 16 16 16 16 16\nresponse ms: 57 59 180 178 179 179 180 179 180\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 32 34 35 35 36 37 34 34 34\nmemory %: 41 41 41 40 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      }
+     ],
+     "said": "The `website` started failing at 14:30 with a 16% error rate and increased latency. This failure is traced to the `gateway`, which is reporting a 99% failure rate when calling `checkout`. All other services called by the `gateway` (login, catalogue, basket, search) appear healthy. I suspect the issue is within the `checkout` service or its dependencies."
+    },
+    {
+     "who": "Logs",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:05 info: Rotated log file\n14:18 info: Health check ok\n14:19 info: Finished scheduled clean-up\n14:28 warn: Deprecated call to /v1/items\n14:41 error: gateway answered 500\n14:48 error: gateway answered 500\n14:53 error: gateway answered 500"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:13 info: Rotated log file\n14:28 error: Timed out waiting for payments\n14:39 error: Timed out waiting for payments\n14:40 info: Health check ok\n14:45 info: Reloaded feature flags\n14:49 error: Timed out waiting for payments"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 97% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 99% of calls failing"
+      }
+     ],
+     "said": "The `website` is failing (16% error rate, 125ms latency), which points to the `gateway`. The `gateway` is failing almost entirely when calling `checkout` (99% failure rate). The `checkout` service is failing because it cannot reach the `payments` service (97% failure rate). I suspect the `payments` service is the root cause, likely due to a provider down or an expired certificate."
+    },
+    {
+     "who": "Changes",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 53 54 126 125 125 125 125 125 125\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 28 29 31 31 32 31 30 31 28\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      }
+     ],
+     "said": "The `website` service began failing at 14:30, showing a 16% error rate and response times spiking to 125ms, while its CPU and memory remained stable. This suggests the issue is not the website itself but something it relies on. I suspect the `gateway` is the next point of failure to investigate, as it is the first major dependency called by the website."
+    }
+   ],
+   "model_calls": 14
+  },
+  {
+   "seed": 118,
+   "cause": "bad release",
+   "service": "search",
+   "answer": {
+    "service": "search",
+    "cause": "bad release",
+    "reason": "The search service is failing due to a specific runtime error related to pricing logic, indicating a faulty deployment."
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Metrics",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 2 12 12 12 12 12\nresponse ms: 54 54 51 54 51 52 51 52 54\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 31 29 32 33 32 29 31 31 31\nmemory %: 46 46 45 45 46 46 46 46 46\nrestarts: none"
+      }
+     ],
+     "said": "The `website` error rate spiked to 12% starting at 14:35, but its CPU and memory usage remained stable. This suggests the website itself is not overloaded. Since the website calls the `gateway`, I suspect the issue lies within the `gateway` or one of the services it calls."
+    },
+    {
+     "who": "Logs",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:11 info: Rotated log file\n14:17 warn: Deprecated call to /v1/items\n14:18 info: Health check ok\n14:32 info: Health check ok\n14:53 error: gateway answered 500\n14:56 error: gateway answered 500\n14:58 error: gateway answered 500"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 37% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 12% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:03 info: Rotated log file\n14:29 info: Finished scheduled clean-up\n14:38 error: TypeError: 'price' is undefined in applyDiscount\n14:44 error: TypeError: 'price' is undefined in applyDiscount\n14:51 info: Rotated log file\n14:52 error: TypeError: 'price' is undefined in applyDiscount"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:03 info: Rotated log file\n14:29 info: Finished scheduled clean-up\n14:38 error: TypeError: 'price' is undefined in applyDiscount\n14:44 error: TypeError: 'price' is undefined in applyDiscount\n14:51 info: Rotated log file\n14:52 error: TypeError: 'price' is undefined in applyDiscount"
+      }
+     ],
+     "said": "The `website` is failing (12% failure rate) because the `gateway` is failing, specifically when calling the `search` service (37% failure rate). The `search` service logs show repeated `TypeError: 'price' is undefined in applyDiscount` errors starting around 14:38. All other services (`login`, `catalogue`, `basket`) appear healthy in their recent logs. I suspect a **bad release** in the `search` service introduced faulty logic related to pricing."
+    },
+    {
+     "who": "Changes",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 2 12 12 12 12 12\nresponse ms: 54 54 51 54 51 52 51 52 54\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 31 29 32 33 32 29 31 31 31\nmemory %: 46 46 45 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      }
+     ],
+     "said": "The **website** and **gateway** services show a sharp increase in error rates to 12% starting around 14:40. While the **catalogue** and **search** services show some elevated errors, the **search** service experienced a massive spike in errors (37%) at 14:40, which is likely the root cause. The **search** service's high error rate suggests an issue within it, possibly a bad release or a provider down scenario."
+    }
+   ],
+   "model_calls": 14
+  }
+ ]
+}

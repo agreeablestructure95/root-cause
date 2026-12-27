@@ -1,0 +1,1100 @@
+{
+ "setup": "rich",
+ "names": [
+  "Gemma 4 E4B"
+ ],
+ "set": "held-out",
+ "cases": [
+  {
+   "seed": 102,
+   "cause": "slow query",
+   "service": "catalogue-db",
+   "answer": {
+    "service": "catalogue-db",
+    "cause": "slow query",
+    "reason": "The evidence overwhelmingly points to the database being the bottleneck. The initial symptoms (website errors) cascaded through the gateway to the catalogue service. The metrics for catalogue showed degradation, which was confirmed by checking the catalogue-db metrics. The logs for catalogue-db explicitly show a 'Slow query' warning originating from a 'nightly report job' performing a 'full scan'—"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 2 2 2 2 2 2\nresponse ms: 53 54 56 56 59 58 56 56 58\nrequests/s: 92 100 107 108 106 103 99 95 93\ncpu %: 30 32 30 32 31 30 30 30 30\nmemory %: 46 45 45 46 46 45 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 2% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 1% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 2% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 1 1 1 1 1 1\nresponse ms: 24 25 43 44 44 44 43 45 45\nrequests/s: 64 70 75 76 74 72 69 66 65\ncpu %: 36 38 39 40 40 40 36 37 38\nmemory %: 51 50 51 51 51 51 51 51 50\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 1 1 1 1 1 1\nresponse ms: 24 25 43 44 44 44 43 45 45\nrequests/s: 64 70 75 76 74 72 69 66 65\ncpu %: 36 38 39 40 40 40 36 37 38\nmemory %: 51 50 51 51 51 51 51 51 50\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue-db",
+       "result": "catalogue-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 5 5 5 5 5 5 5\nresponse ms: 10 9 237 226 235 238 226 235 242\nrequests/s: 10 10 11 11 11 11 10 10 10\ncpu %: 33 35 54 56 57 55 52 50 52\nmemory %: 61 60 61 61 60 61 60 60 60\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue-db",
+       "result": "catalogue-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 5 5 5 5 5 5 5\nresponse ms: 10 9 237 226 235 238 226 235 242\nrequests/s: 10 10 11 11 11 11 10 10 10\ncpu %: 33 35 54 56 57 55 52 50 52\nmemory %: 61 60 61 61 60 61 60 60 60\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "catalogue-db",
+       "result": "14:29 warn: Slow query: 10 s, full scan of 58 million rows, started by the nightly report job\n14:34 warn: Clock drift of 40 ms corrected\n14:35 warn: Slow query: 21 s, full scan of 34 million rows, started by the nightly report job\n14:43 warn: Slow query: 21 s, full scan of 34 million rows, started by the nightly report job\n14:47 info: Reloaded feature flags\n14:50 info: Finished scheduled clean-up\n14:56 info: Reloaded feature flags"
+      }
+     ],
+     "said": "catalogue-db, slow query: A scheduled nightly report job initiated a full table scan on the catalogue database, causing severe query latency and resource exhaustion.",
+     "final": "catalogue-db, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 2 2 2 2 2 2\nresponse ms: 53 54 56 56 59 58 56 56 58\nrequests/s: 92 100 107 108 106 103 99 95 93\ncpu %: 30 32 30 32 31 30 30 30 30\nmemory %: 46 45 45 46 46 45 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 2% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 1% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 2% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 1 1 1 1 1 1\nresponse ms: 24 25 43 44 44 44 43 45 45\nrequests/s: 64 70 75 76 74 72 69 66 65\ncpu %: 36 38 39 40 40 40 36 37 38\nmemory %: 51 50 51 51 51 51 51 51 50\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 1 1 1 1 1 1\nresponse ms: 24 25 43 44 44 44 43 45 45\nrequests/s: 64 70 75 76 74 72 69 66 65\ncpu %: 36 38 39 40 40 40 36 37 38\nmemory %: 51 50 51 51 51 51 51 51 50\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 1 1 1 1 1\nresponse ms: 143 148 142 146 145 146 140 142 151\nrequests/s: 14 15 16 16 16 15 15 14 14\ncpu %: 28 29 30 30 29 27 28 29 27\nmemory %: 43 43 43 43 43 43 43 43 42\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 1% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 1% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 133 142 134 144 139 144 132 132 146\nrequests/s: 14 15 16 16 16 15 15 14 14\ncpu %: 18 19 19 18 19 18 18 17 18\nmemory %: 33 34 34 34 33 33 33 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 1 0 0 0\nresponse ms: 25 26 26 24 25 25 25 27 25\nrequests/s: 14 15 16 16 16 15 15 14 14\ncpu %: 24 24 25 24 26 24 23 23 24\nmemory %: 37 37 36 37 37 37 37 36 37\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 10 11 11 11 10 11 11 12 10\nrequests/s: 36 39 42 42 41 40 38 37 36\ncpu %: 39 39 40 40 43 40 39 38 40\nmemory %: 65 65 64 65 65 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 10 11 11 11 10 11 11 12 10\nrequests/s: 36 39 42 42 41 40 38 37 36\ncpu %: 39 39 40 40 43 40 39 38 40\nmemory %: 65 65 64 65 65 65 65 64 65\nrestarts: none"
+      }
+     ],
+     "said": "checkout, bad release: The checkout service is experiencing high latency and errors, but its direct dependencies (payments, stock, orders-db, email) are performing normally. This suggests the issue lies within the checkout service itself.",
+     "final": "checkout, bad release"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 2 2 2 2 2 2\nresponse ms: 53 54 56 56 59 58 56 56 58\nrequests/s: 92 100 107 108 106 103 99 95 93\ncpu %: 30 32 30 32 31 30 30 30 30\nmemory %: 46 45 45 46 46 45 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 2% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 2 2 2 2 1 2\nresponse ms: 57 57 65 65 66 65 64 65 66\nrequests/s: 92 100 107 108 106 103 99 95 93\ncpu %: 34 35 34 36 37 35 36 33 35\nmemory %: 40 40 40 41 41 41 41 41 40\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 1% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 2% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 1 1 1 1 1 1\nresponse ms: 24 25 43 44 44 44 43 45 45\nrequests/s: 64 70 75 76 74 72 69 66 65\ncpu %: 36 38 39 40 40 40 36 37 38\nmemory %: 51 50 51 51 51 51 51 51 50\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "catalogue",
+       "result": "In the last 10 minutes\ncatalogue calls cache: 0% of calls failing\ncatalogue calls catalogue-db: 5% of calls failing\ngateway calls catalogue: 1% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue-db",
+       "result": "catalogue-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 5 5 5 5 5 5 5\nresponse ms: 10 9 237 226 235 238 226 235 242\nrequests/s: 10 10 11 11 11 11 10 10 10\ncpu %: 33 35 54 56 57 55 52 50 52\nmemory %: 61 60 61 61 60 61 60 60 60\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 45 48 46 50 49 47 46 49 47\nrequests/s: 28 30 32 32 32 31 30 28 28\ncpu %: 42 43 42 42 44 43 43 43 41\nmemory %: 56 55 56 55 56 56 56 55 55\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search-index",
+       "result": "search-index, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 20 20 20 21 19 22 19 22 20\nrequests/s: 28 30 32 32 32 31 30 28 28\ncpu %: 42 44 45 48 44 47 43 43 43\nmemory %: 67 66 67 66 66 67 67 66 67\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 1 0 0 0 0 0 0\nresponse ms: 18 19 19 18 19 19 18 18 18\nrequests/s: 37 40 43 43 43 41 39 38 37\ncpu %: 22 22 22 23 22 23 21 23 21\nmemory %: 36 36 36 36 36 35 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 10 11 11 11 10 11 11 12 10\nrequests/s: 36 39 42 42 41 40 38 37 36\ncpu %: 39 39 40 40 43 40 39 38 40\nmemory %: 65 65 64 65 65 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 1 1 1 1 1\nresponse ms: 143 148 142 146 145 146 140 142 151\nrequests/s: 14 15 16 16 16 15 15 14 14\ncpu %: 28 29 30 30 29 27 28 29 27\nmemory %: 43 43 43 43 43 43 43 43 42\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, slow query: The catalogue service is experiencing high latency and errors because its dependency, catalogue-db, is showing a significant spike in response time and error rate.",
+     "final": "catalogue-db, slow query"
+    }
+   ],
+   "model_calls": 39
+  },
+  {
+   "seed": 106,
+   "cause": "traffic spike",
+   "service": "website",
+   "answer": {
+    "service": "bank-api",
+    "cause": "provider down",
+    "reason": "The initial metrics on the 'website' service showed a massive spike in errors and latency starting around 14:40, accompanied by 99% CPU usage. This indicates the website itself is overloaded or blocked waiting for a dependency. Ana's hypothesis (traffic spike) is plausible given the request/s increase, but the cascading failure suggests a deeper issue. Joon and Femi point to the 'bank-api' being a"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 94 94 94 95 96\nresponse ms: 52 52 54 53 466 455 467 497 521\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 31 33 30 28 99 99 99 99 99\nmemory %: 46 45 46 45 45 46 46 46 45\nrestarts: none"
+      }
+     ],
+     "said": "website, traffic spike: The website is experiencing a massive traffic spike, causing it to overload and fail.",
+     "final": "bank-api, provider down"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 94 94 94 95 96\nresponse ms: 52 52 54 53 466 455 467 497 521\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 31 33 30 28 99 99 99 99 99\nmemory %: 46 45 46 45 45 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 63% of calls failing\ngateway calls catalogue: 68% of calls failing\ngateway calls basket: 66% of calls failing\ngateway calls search: 66% of calls failing\ngateway calls checkout: 100% of calls failing\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 89 88 88 90 91\nresponse ms: 57 58 59 57 372 367 371 405 424\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 36 35 34 35 99 99 99 99 99\nmemory %: 41 41 41 41 40 41 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 89 88 88 90 91\nresponse ms: 57 58 59 57 372 367 371 405 424\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 36 35 34 35 99 99 99 99 99\nmemory %: 41 41 41 41 40 41 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 63% of calls failing\ngateway calls catalogue: 68% of calls failing\ngateway calls basket: 66% of calls failing\ngateway calls search: 66% of calls failing\ngateway calls checkout: 100% of calls failing\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 95% of calls failing\ncheckout calls stock: 61% of calls failing\ncheckout calls orders-db: 42% of calls failing\ncheckout calls email: 46% of calls failing\ngateway calls checkout: 100% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 99 99 99 99 99\nresponse ms: 138 143 151 152 1232 1205 1231 1223 1259\nrequests/s: 15 16 15 15 62 61 61 63 65\ncpu %: 28 30 29 28 99 99 99 99 99\nmemory %: 42 42 43 43 43 43 42 43 43\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 85 82 84 82 89\nresponse ms: 129 134 145 146 1069 1056 1048 1066 1070\nrequests/s: 15 16 15 15 62 61 61 63 65\ncpu %: 18 20 19 18 71 75 74 76 77\nmemory %: 34 33 34 33 33 34 34 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 85 82 84 82 89\nresponse ms: 129 134 145 146 1069 1056 1048 1066 1070\nrequests/s: 15 16 15 15 62 61 61 63 65\ncpu %: 18 20 19 18 71 75 74 76 77\nmemory %: 34 33 34 33 33 34 34 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 41 39 40 42 44\nresponse ms: 168 172 189 193 1009 962 998 911 1086\nrequests/s: 15 16 15 15 62 61 61 63 65"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 41 39 40 42 44\nresponse ms: 168 172 189 193 1009 962 998 911 1086\nrequests/s: 15 16 15 15 62 61 61 63 65"
+      }
+     ],
+     "said": "bank-api, provider down: The external bank API is experiencing high latency and errors, causing the payments service to slow down and fail, which cascades up through the checkout, gateway, and website.",
+     "final": "bank-api, provider down"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 94 94 94 95 96\nresponse ms: 52 52 54 53 466 455 467 497 521\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 31 33 30 28 99 99 99 99 99\nmemory %: 46 45 46 45 45 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 89 88 88 90 91\nresponse ms: 57 58 59 57 372 367 371 405 424\nrequests/s: 101 108 102 97 412 404 407 420 434\ncpu %: 36 35 34 35 99 99 99 99 99\nmemory %: 41 41 41 41 40 41 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 63% of calls failing\ngateway calls catalogue: 68% of calls failing\ngateway calls basket: 66% of calls failing\ngateway calls search: 66% of calls failing\ngateway calls checkout: 100% of calls failing\nwebsite calls gateway: 91% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 99 99 99 99 99\nresponse ms: 138 143 151 152 1232 1205 1231 1223 1259\nrequests/s: 15 16 15 15 62 61 61 63 65\ncpu %: 28 30 29 28 99 99 99 99 99\nmemory %: 42 42 43 43 43 43 42 43 43\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 95% of calls failing\ncheckout calls stock: 61% of calls failing\ncheckout calls orders-db: 42% of calls failing\ncheckout calls email: 46% of calls failing\ngateway calls checkout: 100% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 85 82 84 82 89\nresponse ms: 129 134 145 146 1069 1056 1048 1066 1070\nrequests/s: 15 16 15 15 62 61 61 63 65\ncpu %: 18 20 19 18 71 75 74 76 77\nmemory %: 34 33 34 33 33 34 34 34 34\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "payments",
+       "result": "In the last 10 minutes\npayments calls bank-api: 73% of calls failing\ncheckout calls payments: 95% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 41 39 40 42 44\nresponse ms: 168 172 189 193 1009 962 998 911 1086\nrequests/s: 15 16 15 15 62 61 61 63 65"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 60 58 59 61 64\nresponse ms: 26 25 24 25 139 125 126 130 146\nrequests/s: 15 16 15 15 62 61 61 63 65\ncpu %: 23 24 24 25 99 94 99 99 99\nmemory %: 36 37 37 37 37 37 37 37 37\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 40 39 40 42 44\nresponse ms: 11 10 12 11 57 55 58 60 62\nrequests/s: 39 42 40 38 161 158 159 164 169\ncpu %: 41 41 39 39 99 99 99 99 99\nmemory %: 65 65 65 64 65 65 64 65 65\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 67 65 66 68 71\nresponse ms: 26 23 25 24 120 128 134 133 144\nrequests/s: 71 75 71 68 288 283 285 294 304\ncpu %: 39 39 38 38 99 99 99 99 99\nmemory %: 51 51 50 50 51 50 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "checkout, provider down: The checkout service is failing because it is timing out while calling the payments service, which is experiencing high latency and errors when calling the external bank-api.",
+     "final": "bank-api, provider down"
+    }
+   ],
+   "model_calls": 32
+  },
+  {
+   "seed": 110,
+   "cause": "memory leak",
+   "service": "search",
+   "answer": {
+    "service": "search",
+    "cause": "memory leak",
+    "reason": "The initial metrics on the 'website' showed a slight degradation (4% error rate, 57ms response time). The dependency chain is: website -> gateway -> [login, catalogue, basket, search, checkout]. Joon and Femi both point to a memory leak in the 'search' service. If 'search' is failing due to memory leaks/restarts, it would cause failures in the 'gateway' and subsequently the 'website'. This aligns,"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 2 3 2 4 2\nresponse ms: 54 51 52 57 53 58 54 60 54\nrequests/s: 93 105 108 106 102 97 94 92 92\ncpu %: 29 32 30 32 32 31 29 30 28\nmemory %: 45 46 46 45 46 46 46 46 46\nrestarts: none"
+      }
+     ],
+     "said": "gateway, traffic spike: The website is experiencing a slight degradation in performance and error rate, but its own resources (CPU/Memory) are stable. This suggests the issue is likely in one of its downstream dependencies.",
+     "final": "search, memory leak"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 2 3 2 4 2\nresponse ms: 54 51 52 57 53 58 54 60 54\nrequests/s: 93 105 108 106 102 97 94 92 92\ncpu %: 29 32 30 32 32 31 29 30 28\nmemory %: 45 46 46 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 11% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 7 2 8 3 9 3\nresponse ms: 49 44 50 104 58 107 73 126 72\nrequests/s: 28 32 32 32 31 29 28 28 28\ncpu %: 40 45 44 44 44 40 41 43 41\nmemory %: 56 56 56 82 60 88 66 94 66\nrestarts: 14:38, 14:47, 14:56"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:01 info: Rotated log file\n14:38 error: Out of memory, process killed and restarted\n14:38 error: Out of memory, process killed and restarted\n14:47 error: Out of memory, process killed and restarted\n14:56 info: Health check ok\n14:57 info: Reloaded feature flags"
+      }
+     ],
+     "said": "search, memory leak: The search service is experiencing a memory leak, causing it to run out of memory and restart repeatedly, which leads to failures in the gateway and website.",
+     "final": "search, memory leak"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 2 3 2 4 2\nresponse ms: 54 51 52 57 53 58 54 60 54\nrequests/s: 93 105 108 106 102 97 94 92 92\ncpu %: 29 32 30 32 32 31 29 30 28\nmemory %: 45 46 46 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 11% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 7 2 8 3 9 3\nresponse ms: 49 44 50 104 58 107 73 126 72\nrequests/s: 28 32 32 32 31 29 28 28 28\ncpu %: 40 45 44 44 44 40 41 43 41\nmemory %: 56 56 56 82 60 88 66 94 66\nrestarts: 14:38, 14:47, 14:56"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:01 info: Rotated log file\n14:38 error: Out of memory, process killed and restarted\n14:38 error: Out of memory, process killed and restarted\n14:47 error: Out of memory, process killed and restarted\n14:56 info: Health check ok\n14:57 info: Reloaded feature flags"
+      }
+     ],
+     "said": "search, memory leak: The search service is experiencing a memory leak, causing it to run out of memory and restart repeatedly, which leads to failures in the gateway and website.",
+     "final": "search, memory leak"
+    }
+   ],
+   "model_calls": 20
+  },
+  {
+   "seed": 114,
+   "cause": "provider down",
+   "service": "bank-api",
+   "answer": {
+    "service": "bank-api",
+    "cause": "provider down",
+    "reason": "The evidence strongly points to the external payment provider being the root cause. The 'payments' service shows a sharp increase in error rate and latency starting around 14:30, which directly correlates with the failure of the 'checkout' service. The 'payments' service calls the 'bank-api', and the metrics for 'payments' are consistent with a dependency failure, which aligns perfectly with the '"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 53 54 126 125 125 125 125 125 125\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 28 29 31 31 32 31 30 31 28\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 16 16 16 16 16 16\nresponse ms: 57 59 180 178 179 179 180 179 180\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 32 34 35 35 36 37 34 34 34\nmemory %: 41 41 41 40 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 16 16 16 16 16 16\nresponse ms: 57 59 180 178 179 179 180 179 180\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 32 34 35 35 36 37 34 34 34\nmemory %: 41 41 41 40 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 1 0 0 1 0 0\nresponse ms: 25 25 23 23 23 25 24 24 25\nrequests/s: 66 66 72 75 76 75 73 70 67\ncpu %: 38 35 39 38 41 40 39 38 38\nmemory %: 50 51 51 51 51 51 50 51 50\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 1 0 0 1 0 0\nresponse ms: 25 25 23 23 23 25 24 24 25\nrequests/s: 66 66 72 75 76 75 73 70 67\ncpu %: 38 35 39 38 41 40 39 38 38\nmemory %: 50 51 51 51 51 51 50 51 50\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 1 0 0\nresponse ms: 27 30 30 29 28 30 29 31 30\nrequests/s: 47 47 52 53 54 53 52 50 48\ncpu %: 24 24 27 27 26 26 26 24 26\nmemory %: 39 38 39 39 39 39 38 39 39\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 0 0 0 0 0 0\nresponse ms: 19 20 19 18 20 19 20 18 19\nrequests/s: 38 38 41 43 43 43 42 40 38\ncpu %: 21 21 23 22 24 24 21 23 23\nmemory %: 36 35 36 36 36 35 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 48 50 49 49 48 45 48 49 47\nrequests/s: 28 28 31 32 32 32 31 30 29\ncpu %: 39 43 45 45 45 41 42 40 43\nmemory %: 55 55 56 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 48 50 49 49 48 45 48 49 47\nrequests/s: 28 28 31 32 32 32 31 30 29\ncpu %: 39 43 45 45 45 41 42 40 43\nmemory %: 55 55 56 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 92 97 97 97 97 97 97\nresponse ms: 146 150 965 961 962 963 960 965 961\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 27 28 28 30 30 29 28 29 26\nmemory %: 43 42 43 43 42 43 43 43 42\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 73 89 91 90 90 91 91\nresponse ms: 144 144 918 931 928 930 932 931 932\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 18 18 18 18 18 18 18 18 17\nmemory %: 33 33 34 34 34 34 33 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 73 89 91 90 90 91 91\nresponse ms: 144 144 918 931 928 930 932 931 932\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 18 18 18 18 18 18 18 18 17\nmemory %: 33 33 34 34 34 34 33 34 34\nrestarts: none"
+      }
+     ],
+     "said": "payments, provider down: The payments service is failing consistently with high error rates and slow response times, causing the checkout service to fail.",
+     "final": "bank-api, provider down"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 53 54 126 125 125 125 125 125 125\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 28 29 31 31 32 31 30 31 28\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 16 16 16 16 16 16\nresponse ms: 57 59 180 178 179 179 180 179 180\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 32 34 35 35 36 37 34 34 34\nmemory %: 41 41 41 40 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 92 97 97 97 97 97 97\nresponse ms: 146 150 965 961 962 963 960 965 961\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 27 28 28 30 30 29 28 29 26\nmemory %: 43 42 43 43 42 43 43 43 42\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 97% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 73 89 91 90 90 91 91\nresponse ms: 144 144 918 931 928 930 932 931 932\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 18 18 18 18 18 18 18 18 17\nmemory %: 33 33 34 34 34 34 33 34 34\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "payments",
+       "result": "In the last 10 minutes\npayments calls bank-api: 91% of calls failing\ncheckout calls payments: 97% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 53 71 71 71 71 71 71\nresponse ms: 187 189 886 1060 1168 1086 1076 1110 1149\nrequests/s: 14 14 15 16 16 16 16 15 14"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 11 11 12 11 11 11 11 10\nrequests/s: 37 37 40 42 42 42 40 39 37\ncpu %: 40 40 42 41 43 43 42 38 41\nmemory %: 65 64 65 65 64 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:03 Ana changed settings for search\n14:05 Lucie released login v5.4.0\n14:23 Joon released catalogue v8.1.0\n14:24 Omar released website v6.5.0"
+      }
+     ],
+     "said": "bank-api, provider down: The external bank-api service began failing around 14:30, causing a cascade of errors through the payments, checkout, gateway, and website services.",
+     "final": "bank-api, provider down"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 53 54 126 125 125 125 125 125 125\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 28 29 31 31 32 31 30 31 28\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 16 16 16 16 16 16\nresponse ms: 57 59 180 178 179 179 180 179 180\nrequests/s: 94 95 103 107 108 107 104 99 96\ncpu %: 32 34 35 35 36 37 34 34 34\nmemory %: 41 41 41 40 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 92 97 97 97 97 97 97\nresponse ms: 146 150 965 961 962 963 960 965 961\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 27 28 28 30 30 29 28 29 26\nmemory %: 43 42 43 43 42 43 43 43 42\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 97% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 73 89 91 90 90 91 91\nresponse ms: 144 144 918 931 928 930 932 931 932\nrequests/s: 14 14 15 16 16 16 16 15 14\ncpu %: 18 18 18 18 18 18 18 18 17\nmemory %: 33 33 34 34 34 34 33 34 34\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "payments",
+       "result": "In the last 10 minutes\npayments calls bank-api: 91% of calls failing\ncheckout calls payments: 97% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 53 71 71 71 71 71 71\nresponse ms: 187 189 886 1060 1168 1086 1076 1110 1149\nrequests/s: 14 14 15 16 16 16 16 15 14"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 11 11 12 11 11 11 11 10\nrequests/s: 37 37 40 42 42 42 40 39 37\ncpu %: 40 40 42 41 43 43 42 38 41\nmemory %: 65 64 65 65 64 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:03 Ana changed settings for search\n14:05 Lucie released login v5.4.0\n14:23 Joon released catalogue v8.1.0\n14:24 Omar released website v6.5.0"
+      },
+      {
+       "tool": "logs",
+       "service": "bank-api",
+       "result": "bank-api belongs to another company, so its logs can't be read."
+      }
+     ],
+     "said": "bank-api, provider down: The external payment provider, bank-api, is experiencing a high failure rate and increased latency, causing the checkout process to fail.",
+     "final": "bank-api, provider down"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 118,
+   "cause": "bad release",
+   "service": "search",
+   "answer": {
+    "service": "search",
+    "cause": "bad release",
+    "reason": "The metrics clearly show the 'search' service has a 37% error rate starting at 14:40. The logs confirm the internal cause of these errors: 'TypeError: 'price' is undefined in applyDiscount'. This points directly to a faulty deployment or code change."
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 2 12 12 12 12 12\nresponse ms: 54 54 51 54 51 52 51 52 54\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 31 29 32 33 32 29 31 31 31\nmemory %: 46 46 45 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 31 29 28 30 29 31 28 29 28\nrequests/s: 46 49 53 54 54 52 50 48 47\ncpu %: 24 24 26 27 26 27 26 26 23\nmemory %: 39 39 39 39 38 39 38 39 39\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 20 19 19 19 18 18 19 20 20\nrequests/s: 37 39 42 43 43 42 40 39 37\ncpu %: 22 22 22 24 23 24 23 22 22\nmemory %: 36 36 35 35 36 35 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 37% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 37% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:03 info: Rotated log file\n14:29 info: Finished scheduled clean-up\n14:38 error: TypeError: 'price' is undefined in applyDiscount\n14:44 error: TypeError: 'price' is undefined in applyDiscount\n14:51 info: Rotated log file\n14:52 error: TypeError: 'price' is undefined in applyDiscount"
+      }
+     ],
+     "said": "search, bad release: The search service is experiencing a high error rate (37%) due to an internal application error, specifically a TypeError related to an undefined 'price' field during discount application.",
+     "final": "search, bad release"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 2 12 12 12 12 12\nresponse ms: 54 54 51 54 51 52 51 52 54\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 31 29 32 33 32 29 31 31 31\nmemory %: 46 46 45 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 31 29 28 30 29 31 28 29 28\nrequests/s: 46 49 53 54 54 52 50 48 47\ncpu %: 24 24 26 27 26 27 26 26 23\nmemory %: 39 39 39 39 38 39 38 39 39\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 20 19 19 19 18 18 19 20 20\nrequests/s: 37 39 42 43 43 42 40 39 37\ncpu %: 22 22 22 24 23 24 23 22 22\nmemory %: 36 36 35 35 36 35 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 37% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 37% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "search-index",
+       "result": "search-index, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 21 20 21 20 19 21 20 21 21\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 46 44 49 49 48 48 44 42 44\nmemory %: 67 67 66 67 67 66 67 67 67\nrestarts: none"
+      }
+     ],
+     "said": "search, bad release: The search service is experiencing a high error rate (37%), indicating it is failing to process requests, even though its downstream dependency (search-index) appears healthy.",
+     "final": "search, bad release"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 2 12 12 12 12 12\nresponse ms: 54 54 51 54 51 52 51 52 54\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 31 29 32 33 32 29 31 31 31\nmemory %: 46 46 45 45 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 12 12 12 12 12\nresponse ms: 58 59 56 59 57 57 56 56 58\nrequests/s: 93 98 106 108 107 105 101 96 94\ncpu %: 33 34 36 37 35 36 37 33 35\nmemory %: 41 40 41 41 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 1 1\nresponse ms: 25 25 25 26 23 24 24 23 24\nrequests/s: 65 69 74 76 75 73 70 67 66\ncpu %: 38 36 38 38 37 39 39 39 37\nmemory %: 51 51 51 50 51 50 51 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 31 29 28 30 29 31 28 29 28\nrequests/s: 46 49 53 54 54 52 50 48 47\ncpu %: 24 24 26 27 26 27 26 26 23\nmemory %: 39 39 39 39 38 39 38 39 39\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 1 0\nresponse ms: 20 19 19 19 18 18 19 20 20\nrequests/s: 37 39 42 43 43 42 40 39 37\ncpu %: 22 22 22 24 23 24 23 22 22\nmemory %: 36 36 35 35 36 35 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 37 37 37 37 37\nresponse ms: 46 49 45 46 45 46 49 49 50\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 39 40 42 46 48 45 46 41 43\nmemory %: 56 56 55 56 56 56 55 56 56\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 37% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 37% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "search-index",
+       "result": "search-index, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 21 20 21 20 19 21 20 21 21\nrequests/s: 28 29 32 32 32 31 30 29 28\ncpu %: 46 44 49 49 48 48 44 42 44\nmemory %: 67 67 66 67 67 66 67 67 67\nrestarts: none"
+      }
+     ],
+     "said": "search, bad release: The search service is experiencing a high error rate (37%), indicating it is failing to process requests, even though its downstream dependency (search-index) appears healthy.",
+     "final": "search, bad release"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 122,
+   "cause": "expired certificate",
+   "service": "stock",
+   "answer": {
+    "service": "stock",
+    "cause": "connections used up",
+    "reason": "The initial investigation showed that the gateway was failing 99% of the time when calling checkout. The checkout service reported 99% of its calls to the stock service were failing. The stock service itself showed no errors (0% error rate, normal performance). However, the calls log from the stock service indicated 0% failure rate when calling orders-db. Given that the upstream services (checkout"
+   },
+   "service_right": true,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 53 54 54 52 53 51 54 54 52\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 30 29 29 28 31 30 30 32 30\nmemory %: 46 46 46 46 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 59 58 58 57 59 57 58 58 56\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 36 35 33 35 36 37 37 36 37\nmemory %: 41 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 59 58 58 57 59 57 58 58 56\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 36 35 33 35 36 37 37 36 37\nmemory %: 41 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 80 99 99 99 99 99\nresponse ms: 145 144 153 146 145 148 148 144 141\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 28 27 27 28 27 28 28 28 30\nmemory %: 43 42 43 42 42 43 43 42 42\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 99% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 24 25 24 26 25 24 27 26\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 24 23 24 24 24 24 25 25 24\nmemory %: 37 37 37 36 37 36 36 37 37\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 24 25 24 26 25 24 27 26\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 24 23 24 24 24 24 25 25 24\nmemory %: 37 37 37 36 37 36 36 37 37\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 0% of calls failing\ncheckout calls stock: 99% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 0% of calls failing\ncheckout calls stock: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 12 11 12 11 12 11 11 11\nrequests/s: 42 38 36 36 37 39 41 42 42\ncpu %: 42 39 37 40 39 41 39 40 42\nmemory %: 64 64 65 65 65 65 65 64 64\nrestarts: none"
+      }
+     ],
+     "said": "stock, connections used up: The checkout service is failing because it cannot communicate with the stock service, which is likely experiencing issues connecting to the orders-db, even though the database itself appears healthy.",
+     "final": "stock, connections used up"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 53 54 54 52 53 51 54 54 52\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 30 29 29 28 31 30 30 32 30\nmemory %: 46 46 46 46 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 59 58 58 57 59 57 58 58 56\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 36 35 33 35 36 37 37 36 37\nmemory %: 41 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 59 58 58 57 59 57 58 58 56\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 36 35 33 35 36 37 37 36 37\nmemory %: 41 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 80 99 99 99 99 99\nresponse ms: 145 144 153 146 145 148 148 144 141\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 28 27 27 28 27 28 28 28 30\nmemory %: 43 42 43 42 42 43 43 42 42\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 99% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 24 25 24 26 25 24 27 26\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 24 23 24 24 24 24 25 25 24\nmemory %: 37 37 37 36 37 36 36 37 37\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 24 25 24 26 25 24 27 26\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 24 23 24 24 24 24 25 25 24\nmemory %: 37 37 37 36 37 36 36 37 37\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 0% of calls failing\ncheckout calls stock: 99% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 0% of calls failing\ncheckout calls stock: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 12 11 12 11 12 11 11 11\nrequests/s: 42 38 36 36 37 39 41 42 42\ncpu %: 42 39 37 40 39 41 39 40 42\nmemory %: 64 64 65 65 65 65 65 64 64\nrestarts: none"
+      }
+     ],
+     "said": "stock, connections used up: The checkout service is failing because it cannot communicate with the stock service, which in turn is failing to communicate with the orders-db, despite the database itself showing no errors.",
+     "final": "stock, connections used up"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 53 54 54 52 53 51 54 54 52\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 30 29 29 28 31 30 30 32 30\nmemory %: 46 46 46 46 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 59 58 58 57 59 57 58 58 56\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 36 35 33 35 36 37 37 36 37\nmemory %: 41 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 13 16 16 16 16 16\nresponse ms: 59 58 58 57 59 57 58 58 56\nrequests/s: 108 97 92 93 96 100 104 107 108\ncpu %: 36 35 33 35 36 37 37 36 37\nmemory %: 41 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 99% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 80 99 99 99 99 99\nresponse ms: 145 144 153 146 145 148 148 144 141\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 28 27 27 28 27 28 28 28 30\nmemory %: 43 42 43 42 42 43 43 42 42\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 99% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 24 25 24 26 25 24 27 26\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 24 23 24 24 24 24 25 25 24\nmemory %: 37 37 37 36 37 36 36 37 37\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 24 25 24 26 25 24 27 26\nrequests/s: 16 15 14 14 14 15 16 16 16\ncpu %: 24 23 24 24 24 24 25 25 24\nmemory %: 37 37 37 36 37 36 36 37 37\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 0% of calls failing\ncheckout calls stock: 99% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 0% of calls failing\ncheckout calls stock: 99% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 12 11 12 11 12 11 11 11\nrequests/s: 42 38 36 36 37 39 41 42 42\ncpu %: 42 39 37 40 39 41 39 40 42\nmemory %: 64 64 65 65 65 65 65 64 64\nrestarts: none"
+      }
+     ],
+     "said": "stock, connections used up: The checkout service is failing because it cannot communicate with the stock service, which in turn is failing to communicate with the orders-db, despite the database itself showing no errors.",
+     "final": "stock, connections used up"
+    }
+   ],
+   "model_calls": 42
+  }
+ ]
+}

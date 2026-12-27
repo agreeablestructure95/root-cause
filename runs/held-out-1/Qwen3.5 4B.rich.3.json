@@ -1,0 +1,1683 @@
+{
+ "setup": "rich",
+ "names": [
+  "Qwen3.5 4B"
+ ],
+ "set": "held-out",
+ "cases": [
+  {
+   "seed": 103,
+   "cause": "disk full",
+   "service": "orders-db",
+   "answer": {
+    "service": "orders-db",
+    "cause": "disk full",
+    "reason": "The orders-db service is failing to write data because its disk is full, causing a cascade of 500 errors up the chain to the basket, checkout, gateway, and website."
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:04 info: Finished scheduled clean-up\n14:40 error: gateway answered 500\n14:43 error: gateway answered 500\n14:43 info: Finished scheduled clean-up\n14:48 error: gateway answered 500\n14:49 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:03 info: Health check ok\n14:26 info: Rotated log file\n14:45 error: basket answered 500\n14:46 error: checkout answered 500\n14:48 error: checkout answered 500\n14:50 error: basket answered 500\n14:54 info: Finished scheduled clean-up\n14:56 error: basket answered 500\n14:58 error: checkout answered 500\n14:58 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:18 info: Reloaded feature flags\n14:37 info: Finished scheduled clean-up\n14:44 error: orders-db answered 500\n14:46 info: Reloaded feature flags\n14:56 error: orders-db answered 500\n14:59 error: orders-db answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "orders-db",
+       "result": "14:36 info: Reloaded feature flags\n14:38 error: Could not write: no space left on device\n14:44 error: Could not write: no space left on device\n14:50 info: Health check ok\n14:52 error: Could not write: no space left on device\n14:56 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 57 57 57 57 57\nresponse ms: 11 11 12 11 11 10 11 11 11\nrequests/s: 39 36 38 40 41 42 42 41 39\ncpu %: 42 39 42 42 40 44 40 40 40\nmemory %: 65 65 64 65 65 64 65 65 64\nrestarts: none"
+      }
+     ],
+     "said": "orders-db, disk full: The orders-db service is failing to write data because its disk is full, causing a cascade of 500 errors up the chain to the basket, checkout, gateway, and website.",
+     "final": "orders-db, disk full"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:04 info: Finished scheduled clean-up\n14:40 error: gateway answered 500\n14:43 error: gateway answered 500\n14:43 info: Finished scheduled clean-up\n14:48 error: gateway answered 500\n14:49 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:03 info: Health check ok\n14:26 info: Rotated log file\n14:45 error: basket answered 500\n14:46 error: checkout answered 500\n14:48 error: checkout answered 500\n14:50 error: basket answered 500\n14:54 info: Finished scheduled clean-up\n14:56 error: basket answered 500\n14:58 error: checkout answered 500\n14:58 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:18 info: Reloaded feature flags\n14:37 info: Finished scheduled clean-up\n14:44 error: orders-db answered 500\n14:46 info: Reloaded feature flags\n14:56 error: orders-db answered 500\n14:59 error: orders-db answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "orders-db",
+       "result": "14:36 info: Reloaded feature flags\n14:38 error: Could not write: no space left on device\n14:44 error: Could not write: no space left on device\n14:50 info: Health check ok\n14:52 error: Could not write: no space left on device\n14:56 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 57 57 57 57 57\nresponse ms: 11 11 12 11 11 10 11 11 11\nrequests/s: 39 36 38 40 41 42 42 41 39\ncpu %: 42 39 42 42 40 44 40 40 40\nmemory %: 65 65 64 65 65 64 65 65 64\nrestarts: none"
+      }
+     ],
+     "said": "orders-db, disk full: The orders-db service is failing to write data because its disk is full, causing a cascade of 500 errors up the chain to the basket, checkout, gateway, and website.",
+     "final": "orders-db, disk full"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:04 info: Finished scheduled clean-up\n14:40 error: gateway answered 500\n14:43 error: gateway answered 500\n14:43 info: Finished scheduled clean-up\n14:48 error: gateway answered 500\n14:49 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:03 info: Health check ok\n14:26 info: Rotated log file\n14:45 error: basket answered 500\n14:46 error: checkout answered 500\n14:48 error: checkout answered 500\n14:50 error: basket answered 500\n14:54 info: Finished scheduled clean-up\n14:56 error: basket answered 500\n14:58 error: checkout answered 500\n14:58 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:18 info: Reloaded feature flags\n14:37 info: Finished scheduled clean-up\n14:44 error: orders-db answered 500\n14:46 info: Reloaded feature flags\n14:56 error: orders-db answered 500\n14:59 error: orders-db answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "orders-db",
+       "result": "14:36 info: Reloaded feature flags\n14:38 error: Could not write: no space left on device\n14:44 error: Could not write: no space left on device\n14:50 info: Health check ok\n14:52 error: Could not write: no space left on device\n14:56 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 57 57 57 57 57\nresponse ms: 11 11 12 11 11 10 11 11 11\nrequests/s: 39 36 38 40 41 42 42 41 39\ncpu %: 42 39 42 42 40 44 40 40 40\nmemory %: 65 65 64 65 65 64 65 65 64\nrestarts: none"
+      }
+     ],
+     "said": "orders-db, disk full: The orders-db service is failing to write data because its disk is full, causing a cascade of 500 errors up the chain to the basket, checkout, gateway, and website.",
+     "final": "orders-db, disk full"
+    }
+   ],
+   "model_calls": 24
+  },
+  {
+   "seed": 107,
+   "cause": "wrong setting",
+   "service": "gateway",
+   "answer": {
+    "service": "search",
+    "cause": "slow query",
+    "reason": "slow query"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:03 info: Rotated log file\n14:23 warn: Cookie without a session, starting a new one\n14:30 info: Finished scheduled clean-up\n14:34 info: Rotated log file\n14:49 error: gateway answered 500\n14:52 error: gateway answered 500\n14:53 error: gateway answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:30 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:34 info: Rotated log file\n14:36 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:44 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:51 info: Rotated log file\n14:53 info: Rotated log file"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 27 36 36 36 36 36 36\nresponse ms: 57 56 55 55 56 55 55 57 57\nrequests/s: 93 97 106 108 108 105 101 97 94\ncpu %: 32 34 35 36 35 37 35 36 34\nmemory %: 41 40 41 40 40 41 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 36% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 1 0 1 1 1\nresponse ms: 24 23 24 23 24 23 23 25 22\nrequests/s: 65 68 74 75 75 74 71 68 66\ncpu %: 38 36 39 41 39 40 37 37 38\nmemory %: 51 51 51 50 51 51 50 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 49 47 45 50 46 44 48 50 46\nrequests/s: 28 29 32 32 32 32 30 29 28\ncpu %: 42 43 43 46 46 42 43 43 43\nmemory %: 55 56 56 56 56 56 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 0 0 0\nresponse ms: 29 28 28 28 28 30 30 28 31\nrequests/s: 46 49 53 54 54 53 51 48 47\ncpu %: 25 25 25 25 27 26 25 24 23\nmemory %: 39 39 38 39 38 38 39 39 38\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 1 0 0 0\nresponse ms: 19 18 19 19 19 19 19 18 20\nrequests/s: 37 39 42 43 43 42 40 39 38\ncpu %: 20 21 23 22 22 24 22 22 21\nmemory %: 36 36 35 36 35 35 36 36 35\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 1 1 1 1 1\nresponse ms: 146 148 143 142 147 144 146 152 149\nrequests/s: 14 15 16 16 16 16 15 15 14\ncpu %: 27 27 30 31 30 28 29 27 28\nmemory %: 43 43 42 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:28 warn: Clock drift of 40 ms corrected\n14:42 info: Reloaded feature flags\n14:51 info: Rotated log file\n14:54 info: Finished scheduled clean-up"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 1% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:30 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:34 info: Rotated log file\n14:36 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:44 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:51 info: Rotated log file\n14:53 info: Rotated log file"
+      }
+     ],
+     "said": "search, slow query: The gateway is timing out on upstream calls because the search service is responding slowly, causing the gateway to exceed its 5 ms timeout limit.",
+     "final": "search, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:03 info: Rotated log file\n14:23 warn: Cookie without a session, starting a new one\n14:30 info: Finished scheduled clean-up\n14:34 info: Rotated log file\n14:49 error: gateway answered 500\n14:52 error: gateway answered 500\n14:53 error: gateway answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:30 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:34 info: Rotated log file\n14:36 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:44 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:51 info: Rotated log file\n14:53 info: Rotated log file"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 27 36 36 36 36 36 36\nresponse ms: 57 56 55 55 56 55 55 57 57\nrequests/s: 93 97 106 108 108 105 101 97 94\ncpu %: 32 34 35 36 35 37 35 36 34\nmemory %: 41 40 41 40 40 41 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 36% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 1 0 1 1 1\nresponse ms: 24 23 24 23 24 23 23 25 22\nrequests/s: 65 68 74 75 75 74 71 68 66\ncpu %: 38 36 39 41 39 40 37 37 38\nmemory %: 51 51 51 50 51 51 50 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 49 47 45 50 46 44 48 50 46\nrequests/s: 28 29 32 32 32 32 30 29 28\ncpu %: 42 43 43 46 46 42 43 43 43\nmemory %: 55 56 56 56 56 56 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 0 0 0\nresponse ms: 29 28 28 28 28 30 30 28 31\nrequests/s: 46 49 53 54 54 53 51 48 47\ncpu %: 25 25 25 25 27 26 25 24 23\nmemory %: 39 39 38 39 38 38 39 39 38\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 1 0 0 0\nresponse ms: 19 18 19 19 19 19 19 18 20\nrequests/s: 37 39 42 43 43 42 40 39 38\ncpu %: 20 21 23 22 22 24 22 22 21\nmemory %: 36 36 35 36 35 35 36 36 35\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 1 1 1 1 1\nresponse ms: 146 148 143 142 147 144 146 152 149\nrequests/s: 14 15 16 16 16 16 15 15 14\ncpu %: 27 27 30 31 30 28 29 27 28\nmemory %: 43 43 42 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:28 warn: Clock drift of 40 ms corrected\n14:42 info: Reloaded feature flags\n14:51 info: Rotated log file\n14:54 info: Finished scheduled clean-up"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 1% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:30 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:34 info: Rotated log file\n14:36 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:44 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:51 info: Rotated log file\n14:53 info: Rotated log file"
+      }
+     ],
+     "said": "search, slow query: The gateway is timing out on upstream calls because the search service is responding slowly, causing the gateway to exceed its 5 ms timeout limit.",
+     "final": "search, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:03 info: Rotated log file\n14:23 warn: Cookie without a session, starting a new one\n14:30 info: Finished scheduled clean-up\n14:34 info: Rotated log file\n14:49 error: gateway answered 500\n14:52 error: gateway answered 500\n14:53 error: gateway answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:30 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:34 info: Rotated log file\n14:36 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:44 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:51 info: Rotated log file\n14:53 info: Rotated log file"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 27 36 36 36 36 36 36\nresponse ms: 57 56 55 55 56 55 55 57 57\nrequests/s: 93 97 106 108 108 105 101 97 94\ncpu %: 32 34 35 36 35 37 35 36 34\nmemory %: 41 40 41 40 40 41 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 36% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 1 0 1 1 1\nresponse ms: 24 23 24 23 24 23 23 25 22\nrequests/s: 65 68 74 75 75 74 71 68 66\ncpu %: 38 36 39 41 39 40 37 37 38\nmemory %: 51 51 51 50 51 51 50 51 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 49 47 45 50 46 44 48 50 46\nrequests/s: 28 29 32 32 32 32 30 29 28\ncpu %: 42 43 43 46 46 42 43 43 43\nmemory %: 55 56 56 56 56 56 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 0 0 0\nresponse ms: 29 28 28 28 28 30 30 28 31\nrequests/s: 46 49 53 54 54 53 51 48 47\ncpu %: 25 25 25 25 27 26 25 24 23\nmemory %: 39 39 38 39 38 38 39 39 38\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 1 0 0 0\nresponse ms: 19 18 19 19 19 19 19 18 20\nrequests/s: 37 39 42 43 43 42 40 39 38\ncpu %: 20 21 23 22 22 24 22 22 21\nmemory %: 36 36 35 36 35 35 36 36 35\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 1 1 1 1 1\nresponse ms: 146 148 143 142 147 144 146 152 149\nrequests/s: 14 15 16 16 16 16 15 15 14\ncpu %: 27 27 30 31 30 28 29 27 28\nmemory %: 43 43 42 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:28 warn: Clock drift of 40 ms corrected\n14:42 info: Reloaded feature flags\n14:51 info: Rotated log file\n14:54 info: Finished scheduled clean-up"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 0% of calls failing\ncheckout calls orders-db: 0% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 1% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:30 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:34 info: Rotated log file\n14:36 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:44 error: Upstream call cancelled after 5 ms (limit: 5 ms)\n14:51 info: Rotated log file\n14:53 info: Rotated log file"
+      }
+     ],
+     "said": "search, slow query: The gateway is timing out on upstream calls because the search service is responding slowly, causing the gateway to exceed its 5 ms timeout limit.",
+     "final": "search, slow query"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 111,
+   "cause": "slow query",
+   "service": "orders-db",
+   "answer": {
+    "service": "orders-db",
+    "cause": "slow query",
+    "reason": "All three colleagues independently identified the same root cause: a slow query in the orders-db service caused by a nightly report job performing full table scans. The evidence from the logs confirms this, showing multiple warnings of slow queries (10s, 23s, 16s) originating from the nightly report job, which correlates with the spike in CPU usage and response times in the orders-db service. This"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 4 10 8 7 8 7 7\nresponse ms: 57 58 104 171 149 144 144 142 143\nrequests/s: 98 108 104 100 96 93 92 94 96\ncpu %: 33 37 36 36 36 34 34 34 34\nmemory %: 41 41 41 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:33 error: Timed out waiting for checkout\n14:39 error: Timed out waiting for checkout\n14:42 error: Timed out waiting for checkout\n14:54 warn: Clock drift of 40 ms corrected\n14:56 info: Reloaded feature flags\n14:57 info: Reloaded feature flags\n14:58 info: Health check ok"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 7 16 14 11 12 10 10\nresponse ms: 143 143 335 691 564 538 542 525 534\nrequests/s: 15 16 16 15 14 14 14 14 14\ncpu %: 27 29 28 28 27 28 28 28 27\nmemory %: 43 43 43 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:11 info: Finished scheduled clean-up\n14:13 info: Health check ok\n14:44 info: Finished scheduled clean-up\n14:57 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 6% of calls failing\ncheckout calls orders-db: 8% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 45% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 7 6 5 5 4 5\nresponse ms: 24 24 130 261 252 237 241 231 235\nrequests/s: 15 16 16 15 14 14 14 14 14\ncpu %: 24 25 25 25 25 24 23 24 24\nmemory %: 36 37 37 37 37 37 37 37 36\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:07 info: Rotated log file\n14:12 info: Finished scheduled clean-up\n14:42 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 8% of calls failing\ncheckout calls stock: 6% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 5 5 5 5 5 5\nresponse ms: 10 11 230 302 291 269 275 265 269\nrequests/s: 38 42 41 39 37 36 36 37 38\ncpu %: 40 43 61 61 60 58 56 60 63\nmemory %: 65 64 64 64 65 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "orders-db",
+       "result": "14:27 info: Reloaded feature flags\n14:30 warn: Slow query: 10 s, full scan of 87 million rows, started by the nightly report job\n14:36 warn: Slow query: 23 s, full scan of 75 million rows, started by the nightly report job\n14:37 info: Health check ok\n14:44 info: Health check ok\n14:44 warn: Slow query: 16 s, full scan of 67 million rows, started by the nightly report job\n14:57 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 4 10 8 7 8 7 7\nresponse ms: 53 54 81 122 109 105 104 103 104\nrequests/s: 98 108 104 100 96 93 92 94 96\ncpu %: 29 30 31 30 31 29 29 29 29\nmemory %: 46 46 46 45 45 46 46 45 45\nrestarts: none"
+      }
+     ],
+     "said": "orders-db, slow query: The database is being overwhelmed by a nightly report job that performs full table scans on large datasets, causing severe latency and timeouts for all dependent services.",
+     "final": "orders-db, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 4 10 8 7 8 7 7\nresponse ms: 57 58 104 171 149 144 144 142 143\nrequests/s: 98 108 104 100 96 93 92 94 96\ncpu %: 33 37 36 36 36 34 34 34 34\nmemory %: 41 41 41 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:33 error: Timed out waiting for checkout\n14:39 error: Timed out waiting for checkout\n14:42 error: Timed out waiting for checkout\n14:54 warn: Clock drift of 40 ms corrected\n14:56 info: Reloaded feature flags\n14:57 info: Reloaded feature flags\n14:58 info: Health check ok"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 7 16 14 11 12 10 10\nresponse ms: 143 143 335 691 564 538 542 525 534\nrequests/s: 15 16 16 15 14 14 14 14 14\ncpu %: 27 29 28 28 27 28 28 28 27\nmemory %: 43 43 43 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:11 info: Finished scheduled clean-up\n14:13 info: Health check ok\n14:44 info: Finished scheduled clean-up\n14:57 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 6% of calls failing\ncheckout calls orders-db: 8% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 45% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 7 6 5 5 4 5\nresponse ms: 24 24 130 261 252 237 241 231 235\nrequests/s: 15 16 16 15 14 14 14 14 14\ncpu %: 24 25 25 25 25 24 23 24 24\nmemory %: 36 37 37 37 37 37 37 37 36\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:07 info: Rotated log file\n14:12 info: Finished scheduled clean-up\n14:42 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 8% of calls failing\ncheckout calls stock: 6% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 5 5 5 5 5 5\nresponse ms: 10 11 230 302 291 269 275 265 269\nrequests/s: 38 42 41 39 37 36 36 37 38\ncpu %: 40 43 61 61 60 58 56 60 63\nmemory %: 65 64 64 64 65 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "orders-db",
+       "result": "14:27 info: Reloaded feature flags\n14:30 warn: Slow query: 10 s, full scan of 87 million rows, started by the nightly report job\n14:36 warn: Slow query: 23 s, full scan of 75 million rows, started by the nightly report job\n14:37 info: Health check ok\n14:44 info: Health check ok\n14:44 warn: Slow query: 16 s, full scan of 67 million rows, started by the nightly report job\n14:57 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 4 10 8 7 8 7 7\nresponse ms: 53 54 81 122 109 105 104 103 104\nrequests/s: 98 108 104 100 96 93 92 94 96\ncpu %: 29 30 31 30 31 29 29 29 29\nmemory %: 46 46 46 45 45 46 46 45 45\nrestarts: none"
+      }
+     ],
+     "said": "orders-db, slow query: The database is being overwhelmed by a nightly report job that performs full table scans on large datasets, causing severe latency and timeouts for all dependent services.",
+     "final": "orders-db, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 4 10 8 7 8 7 7\nresponse ms: 57 58 104 171 149 144 144 142 143\nrequests/s: 98 108 104 100 96 93 92 94 96\ncpu %: 33 37 36 36 36 34 34 34 34\nmemory %: 41 41 41 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:33 error: Timed out waiting for checkout\n14:39 error: Timed out waiting for checkout\n14:42 error: Timed out waiting for checkout\n14:54 warn: Clock drift of 40 ms corrected\n14:56 info: Reloaded feature flags\n14:57 info: Reloaded feature flags\n14:58 info: Health check ok"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 7 16 14 11 12 10 10\nresponse ms: 143 143 335 691 564 538 542 525 534\nrequests/s: 15 16 16 15 14 14 14 14 14\ncpu %: 27 29 28 28 27 28 28 28 27\nmemory %: 43 43 43 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:11 info: Finished scheduled clean-up\n14:13 info: Health check ok\n14:44 info: Finished scheduled clean-up\n14:57 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 6% of calls failing\ncheckout calls orders-db: 8% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 45% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 7 6 5 5 4 5\nresponse ms: 24 24 130 261 252 237 241 231 235\nrequests/s: 15 16 16 15 14 14 14 14 14\ncpu %: 24 25 25 25 25 24 23 24 24\nmemory %: 36 37 37 37 37 37 37 37 36\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:07 info: Rotated log file\n14:12 info: Finished scheduled clean-up\n14:42 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 8% of calls failing\ncheckout calls stock: 6% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 5 5 5 5 5 5\nresponse ms: 10 11 230 302 291 269 275 265 269\nrequests/s: 38 42 41 39 37 36 36 37 38\ncpu %: 40 43 61 61 60 58 56 60 63\nmemory %: 65 64 64 64 65 65 65 64 65\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "orders-db",
+       "result": "14:27 info: Reloaded feature flags\n14:30 warn: Slow query: 10 s, full scan of 87 million rows, started by the nightly report job\n14:36 warn: Slow query: 23 s, full scan of 75 million rows, started by the nightly report job\n14:37 info: Health check ok\n14:44 info: Health check ok\n14:44 warn: Slow query: 16 s, full scan of 67 million rows, started by the nightly report job\n14:57 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 4 10 8 7 8 7 7\nresponse ms: 53 54 81 122 109 105 104 103 104\nrequests/s: 98 108 104 100 96 93 92 94 96\ncpu %: 29 30 31 30 31 29 29 29 29\nmemory %: 46 46 46 45 45 46 46 45 45\nrestarts: none"
+      }
+     ],
+     "said": "orders-db, slow query: The database is being overwhelmed by a nightly report job that performs full table scans on large datasets, causing severe latency and timeouts for all dependent services.",
+     "final": "orders-db, slow query"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 115,
+   "cause": "traffic spike",
+   "service": "search",
+   "answer": {
+    "service": "search-index",
+    "cause": "slow query",
+    "reason": "The search-index service is experiencing a CPU spike (99%) and high error rates (50%) starting at 14:30, correlating with a warning about a long request queue. The logs show timeouts from the search service waiting for search-index, and the search-index itself is returning 500 errors. This pattern indicates a single service (search-index) is struggling with a heavy query, causing cascading delays."
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 9 20 20 21 23 23 24\nresponse ms: 51 51 59 75 74 76 99 98 99\nrequests/s: 108 98 92 93 95 99 104 107 108\ncpu %: 33 31 29 28 28 30 32 32 32\nmemory %: 46 46 45 45 46 45 45 46 45\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:32 error: gateway answered 500\n14:34 error: gateway answered 500\n14:43 warn: Cookie without a session, starting a new one\n14:46 info: Health check ok\n14:47 info: Health check ok\n14:53 info: Health check ok\n14:55 error: gateway answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 9 20 20 21 22 23 23\nresponse ms: 57 56 68 93 92 95 134 135 133\nrequests/s: 108 98 92 93 95 99 104 107 108\ncpu %: 37 35 35 36 33 37 37 35 38\nmemory %: 41 40 41 41 41 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:05 info: Health check ok\n14:27 info: Health check ok\n14:33 error: search answered 500\n14:41 warn: Deprecated call to /v1/items\n14:43 error: Timed out waiting for search\n14:46 error: Timed out waiting for search\n14:58 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 26 63 65 68 71 74 75\nresponse ms: 45 45 114 251 245 259 288 289 289\nrequests/s: 32 29 74 120 124 129 135 139 141\ncpu %: 44 43 99 99 99 99 99 99 99\nmemory %: 56 56 55 56 56 56 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:05 info: Health check ok\n14:20 info: Health check ok\n14:31 warn: Request queue is 2954 long, load is 3.8 times normal\n14:37 warn: Request queue is 2614 long, load is 3.9 times normal\n14:45 warn: Request queue is 2242 long, load is 3.6 times normal\n14:54 warn: Retrying once after a slow response\n14:57 error: search-index answered 500\n14:57 info: Rotated log file\n14:58 error: search-index answered 500\n14:59 error: search-index answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "search-index",
+       "result": "search-index, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 14 39 41 44 46 49 50\nresponse ms: 19 20 47 103 114 105 111 124 125\nrequests/s: 32 29 74 120 124 129 135 139 141\ncpu %: 48 45 99 99 99 99 99 99 99\nmemory %: 67 67 66 66 67 66 67 67 67\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search-index",
+       "result": "14:22 info: Health check ok\n14:22 warn: Cookie without a session, starting a new one\n14:38 info: Rotated log file\n14:50 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "search-index",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing\ngateway calls search: 74% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:24 Ana changed settings for checkout\n14:25 Omar released basket v8.16.0"
+      },
+      {
+       "tool": "calls",
+       "service": "search-index",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing"
+      }
+     ],
+     "said": "search-index, slow query: The search-index service is experiencing a CPU spike due to a slow query, causing timeouts and high error rates.",
+     "final": "search-index, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 9 20 20 21 23 23 24\nresponse ms: 51 51 59 75 74 76 99 98 99\nrequests/s: 108 98 92 93 95 99 104 107 108\ncpu %: 33 31 29 28 28 30 32 32 32\nmemory %: 46 46 45 45 46 45 45 46 45\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:32 error: gateway answered 500\n14:34 error: gateway answered 500\n14:43 warn: Cookie without a session, starting a new one\n14:46 info: Health check ok\n14:47 info: Health check ok\n14:53 info: Health check ok\n14:55 error: gateway answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 9 20 20 21 22 23 23\nresponse ms: 57 56 68 93 92 95 134 135 133\nrequests/s: 108 98 92 93 95 99 104 107 108\ncpu %: 37 35 35 36 33 37 37 35 38\nmemory %: 41 40 41 41 41 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:05 info: Health check ok\n14:27 info: Health check ok\n14:33 error: search answered 500\n14:41 warn: Deprecated call to /v1/items\n14:43 error: Timed out waiting for search\n14:46 error: Timed out waiting for search\n14:58 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 26 63 65 68 71 74 75\nresponse ms: 45 45 114 251 245 259 288 289 289\nrequests/s: 32 29 74 120 124 129 135 139 141\ncpu %: 44 43 99 99 99 99 99 99 99\nmemory %: 56 56 55 56 56 56 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:05 info: Health check ok\n14:20 info: Health check ok\n14:31 warn: Request queue is 2954 long, load is 3.8 times normal\n14:37 warn: Request queue is 2614 long, load is 3.9 times normal\n14:45 warn: Request queue is 2242 long, load is 3.6 times normal\n14:54 warn: Retrying once after a slow response\n14:57 error: search-index answered 500\n14:57 info: Rotated log file\n14:58 error: search-index answered 500\n14:59 error: search-index answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "search-index",
+       "result": "search-index, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 14 39 41 44 46 49 50\nresponse ms: 19 20 47 103 114 105 111 124 125\nrequests/s: 32 29 74 120 124 129 135 139 141\ncpu %: 48 45 99 99 99 99 99 99 99\nmemory %: 67 67 66 66 67 66 67 67 67\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search-index",
+       "result": "14:22 info: Health check ok\n14:22 warn: Cookie without a session, starting a new one\n14:38 info: Rotated log file\n14:50 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "search-index",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing\ngateway calls search: 74% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:24 Ana changed settings for checkout\n14:25 Omar released basket v8.16.0"
+      },
+      {
+       "tool": "calls",
+       "service": "search-index",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing"
+      }
+     ],
+     "said": "search-index, slow query: The search-index service is experiencing a CPU spike due to a slow query, causing timeouts and high error rates.",
+     "final": "search-index, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 9 20 20 21 23 23 24\nresponse ms: 51 51 59 75 74 76 99 98 99\nrequests/s: 108 98 92 93 95 99 104 107 108\ncpu %: 33 31 29 28 28 30 32 32 32\nmemory %: 46 46 45 45 46 45 45 46 45\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:32 error: gateway answered 500\n14:34 error: gateway answered 500\n14:43 warn: Cookie without a session, starting a new one\n14:46 info: Health check ok\n14:47 info: Health check ok\n14:53 info: Health check ok\n14:55 error: gateway answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 9 20 20 21 22 23 23\nresponse ms: 57 56 68 93 92 95 134 135 133\nrequests/s: 108 98 92 93 95 99 104 107 108\ncpu %: 37 35 35 36 33 37 37 35 38\nmemory %: 41 40 41 41 41 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:05 info: Health check ok\n14:27 info: Health check ok\n14:33 error: search answered 500\n14:41 warn: Deprecated call to /v1/items\n14:43 error: Timed out waiting for search\n14:46 error: Timed out waiting for search\n14:58 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 26 63 65 68 71 74 75\nresponse ms: 45 45 114 251 245 259 288 289 289\nrequests/s: 32 29 74 120 124 129 135 139 141\ncpu %: 44 43 99 99 99 99 99 99 99\nmemory %: 56 56 55 56 56 56 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:05 info: Health check ok\n14:20 info: Health check ok\n14:31 warn: Request queue is 2954 long, load is 3.8 times normal\n14:37 warn: Request queue is 2614 long, load is 3.9 times normal\n14:45 warn: Request queue is 2242 long, load is 3.6 times normal\n14:54 warn: Retrying once after a slow response\n14:57 error: search-index answered 500\n14:57 info: Rotated log file\n14:58 error: search-index answered 500\n14:59 error: search-index answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "search-index",
+       "result": "search-index, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 14 39 41 44 46 49 50\nresponse ms: 19 20 47 103 114 105 111 124 125\nrequests/s: 32 29 74 120 124 129 135 139 141\ncpu %: 48 45 99 99 99 99 99 99 99\nmemory %: 67 67 66 66 67 66 67 67 67\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search-index",
+       "result": "14:22 info: Health check ok\n14:22 warn: Cookie without a session, starting a new one\n14:38 info: Rotated log file\n14:50 info: Health check ok"
+      },
+      {
+       "tool": "calls",
+       "service": "search-index",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing\ngateway calls search: 74% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:24 Ana changed settings for checkout\n14:25 Omar released basket v8.16.0"
+      },
+      {
+       "tool": "calls",
+       "service": "search-index",
+       "result": "In the last 10 minutes\nsearch calls search-index: 48% of calls failing"
+      }
+     ],
+     "said": "search-index, slow query: The search-index service is experiencing a CPU spike due to a slow query, causing timeouts and high error rates.",
+     "final": "search-index, slow query"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 119,
+   "cause": "memory leak",
+   "service": "basket",
+   "answer": {
+    "service": "basket",
+    "cause": "memory leak",
+    "reason": "The basket service shows a clear pattern of memory usage climbing (36% → 91% → 99%) followed by restarts, with logs explicitly stating 'Out of memory, process killed and restarted'. The calls to cache and orders-db are 0% failing, isolating the issue to the basket service itself. While Ana correctly identified the memory leak, Joon and Femi incorrectly attributed it to a 'bad release' (code fault)"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 5 3 29 3 1 3\nresponse ms: 58 57 59 65 61 68 63 59 63\nrequests/s: 108 99 92 92 94 98 103 106 108\ncpu %: 35 35 35 36 34 35 35 36 36\nmemory %: 41 40 40 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:18 info: Finished scheduled clean-up\n14:24 info: Finished scheduled clean-up\n14:36 error: basket answered 500\n14:45 error: basket answered 500\n14:54 error: basket answered 500\n14:54 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 9 4 70 5 0 5\nresponse ms: 19 19 25 57 34 66 40 20 42\nrequests/s: 43 39 37 37 38 39 41 43 43\ncpu %: 22 23 20 22 21 21 22 23 23\nmemory %: 36 36 51 91 59 99 67 35 67\nrestarts: 14:36, 14:45, 14:54"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 0% of calls failing\ngateway calls basket: 11% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:16 warn: Clock drift of 40 ms corrected\n14:24 info: Finished scheduled clean-up\n14:36 error: Out of memory, process killed and restarted\n14:45 error: Out of memory, process killed and restarted\n14:47 info: Health check ok\n14:50 info: Rotated log file\n14:54 error: Out of memory, process killed and restarted"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 0 0\nresponse ms: 23 25 23 23 26 25 25 24 23\nrequests/s: 76 69 65 65 66 69 72 74 75\ncpu %: 39 36 37 38 36 38 40 38 40\nmemory %: 50 51 51 50 51 51 50 50 51\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "login",
+       "result": "login, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 31 28 30 30 30 28 30 30 29\nrequests/s: 54 49 46 46 47 49 51 53 54\ncpu %: 25 25 25 25 25 25 25 26 26\nmemory %: 39 38 39 39 39 38 38 38 39\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 1 0 1 0 0\nresponse ms: 47 47 49 45 47 46 48 49 46\nrequests/s: 32 30 28 28 28 30 31 32 32\ncpu %: 43 43 40 39 40 43 42 45 42\nmemory %: 55 56 56 56 56 55 56 56 56\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 1 1 1 1 1\nresponse ms: 147 150 145 149 142 140 140 147 151\nrequests/s: 16 15 14 14 14 15 15 16 16\ncpu %: 28 28 28 28 28 27 29 28 29\nmemory %: 43 42 43 42 43 43 43 43 43\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 0 1 0 0 0 0\nresponse ms: 139 144 137 146 135 133 135 140 146\nrequests/s: 16 15 14 14 14 15 15 16 16\ncpu %: 18 19 18 18 18 18 19 19 19\nmemory %: 34 33 33 33 34 33 34 33 33\nrestarts: none"
+      }
+     ],
+     "said": "basket, memory leak: The basket service is experiencing a memory leak, causing its memory usage to climb until it runs out, which triggers repeated restarts and 500 errors that propagate to the gateway.",
+     "final": "basket, memory leak"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 5 3 29 3 1 3\nresponse ms: 58 57 59 65 61 68 63 59 63\nrequests/s: 108 99 92 92 94 98 103 106 108\ncpu %: 35 35 35 36 34 35 35 36 36\nmemory %: 41 40 40 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:18 info: Finished scheduled clean-up\n14:24 info: Finished scheduled clean-up\n14:36 error: basket answered 500\n14:45 error: basket answered 500\n14:54 error: basket answered 500\n14:54 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 9 4 70 5 0 5\nresponse ms: 19 19 25 57 34 66 40 20 42\nrequests/s: 43 39 37 37 38 39 41 43 43\ncpu %: 22 23 20 22 21 21 22 23 23\nmemory %: 36 36 51 91 59 99 67 35 67\nrestarts: 14:36, 14:45, 14:54"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 0% of calls failing\ngateway calls basket: 11% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:08 Ana released basket v8.25.0\n14:21 Lucie changed settings for website\n14:23 Joon released gateway v9.27.0\n14:26 Joon changed settings for checkout"
+      }
+     ],
+     "said": "basket, bad release: The basket service is experiencing repeated restarts due to memory usage climbing to 99% with each restart, indicating a memory leak that persists across restarts.",
+     "final": "basket, memory leak"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 5 3 29 3 1 3\nresponse ms: 58 57 59 65 61 68 63 59 63\nrequests/s: 108 99 92 92 94 98 103 106 108\ncpu %: 35 35 35 36 34 35 35 36 36\nmemory %: 41 40 40 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:18 info: Finished scheduled clean-up\n14:24 info: Finished scheduled clean-up\n14:36 error: basket answered 500\n14:45 error: basket answered 500\n14:54 error: basket answered 500\n14:54 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 3 9 4 70 5 0 5\nresponse ms: 19 19 25 57 34 66 40 20 42\nrequests/s: 43 39 37 37 38 39 41 43 43\ncpu %: 22 23 20 22 21 21 22 23 23\nmemory %: 36 36 51 91 59 99 67 35 67\nrestarts: 14:36, 14:45, 14:54"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 0% of calls failing\ngateway calls basket: 11% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:08 Ana released basket v8.25.0\n14:21 Lucie changed settings for website\n14:23 Joon released gateway v9.27.0\n14:26 Joon changed settings for checkout"
+      }
+     ],
+     "said": "basket, bad release: The basket service is experiencing repeated restarts due to memory usage climbing to 99% with each restart, indicating a memory leak that persists across restarts.",
+     "final": "basket, memory leak"
+    }
+   ],
+   "model_calls": 29
+  },
+  {
+   "seed": 123,
+   "cause": "provider down",
+   "service": "bank-api",
+   "answer": {
+    "service": "bank-api",
+    "cause": "provider down",
+    "reason": "provider down"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 57 58 179 179 180 178 179 179 179\nrequests/s: 107 95 92 94 98 103 106 108 108\ncpu %: 38 36 34 33 37 34 38 37 37\nmemory %: 41 41 41 40 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:09 info: Reloaded feature flags\n14:15 warn: Clock drift of 40 ms corrected\n14:27 error: Timed out waiting for checkout\n14:29 error: Timed out waiting for checkout\n14:47 info: Health check ok\n14:54 error: Timed out waiting for checkout\n14:57 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 99 99 99 99 99 99 99\nresponse ms: 142 151 965 963 962 962 961 962 966\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 31 27 28 27 27 30 30 29 29\nmemory %: 42 43 43 42 43 43 42 43 43\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 95 95 95 95 95 95 95\nresponse ms: 134 147 931 930 932 932 928 928 928\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 18 17 18 18 18 19 18 19 19\nmemory %: 34 34 34 34 33 34 34 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 25 26 26 27 27 27 25 26 26\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 26 22 24 23 23 25 24 24 24\nmemory %: 36 36 36 36 36 37 37 36 37\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 12 11 11 12 11 12 11 11 12\nrequests/s: 42 37 36 37 38 40 41 42 42\ncpu %: 42 38 37 37 41 39 42 44 42\nmemory %: 65 65 65 65 65 64 65 65 65\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "email",
+       "result": "email, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 63 62 57 58 61 61 65 62 60\nrequests/s: 14 13 12 13 13 14 14 15 15\ncpu %: 16 15 15 15 15 16 16 15 16\nmemory %: 31 30 31 31 31 31 30 31 31\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "payments",
+       "result": "14:03 info: Rotated log file\n14:04 info: Rotated log file\n14:31 error: Timed out waiting for bank-api\n14:36 error: Timed out waiting for bank-api\n14:49 error: Timed out waiting for bank-api\n14:52 info: Rotated log file"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 85 85 85 85 85 85 85\nresponse ms: 176 193 1361 1346 1347 1246 1366 1378 1357\nrequests/s: 16 14 14 14 15 15 16 16 16"
+      },
+      {
+       "tool": "logs",
+       "service": "bank-api",
+       "result": "bank-api belongs to another company, so its logs can't be read."
+      },
+      {
+       "tool": "calls",
+       "service": "bank-api",
+       "result": "In the last 10 minutes\npayments calls bank-api: 95% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "payments",
+       "result": "In the last 10 minutes\npayments calls bank-api: 95% of calls failing\ncheckout calls payments: 99% of calls failing"
+      }
+     ],
+     "said": "bank-api, provider down: The bank-api service from the external provider is failing, causing timeouts in the payments service which then cascades to checkout and the gateway.",
+     "final": "bank-api, provider down"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 57 58 179 179 180 178 179 179 179\nrequests/s: 107 95 92 94 98 103 106 108 108\ncpu %: 38 36 34 33 37 34 38 37 37\nmemory %: 41 41 41 40 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:09 info: Reloaded feature flags\n14:15 warn: Clock drift of 40 ms corrected\n14:27 error: Timed out waiting for checkout\n14:29 error: Timed out waiting for checkout\n14:47 info: Health check ok\n14:54 error: Timed out waiting for checkout\n14:57 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 99 99 99 99 99 99 99\nresponse ms: 142 151 965 963 962 962 961 962 966\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 31 27 28 27 27 30 30 29 29\nmemory %: 42 43 43 42 43 43 42 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:15 warn: Cookie without a session, starting a new one\n14:22 info: Finished scheduled clean-up\n14:25 error: Timed out waiting for payments\n14:38 info: Health check ok\n14:42 error: Timed out waiting for payments\n14:44 error: Timed out waiting for payments\n14:50 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 95 95 95 95 95 95 95\nresponse ms: 134 147 931 930 932 932 928 928 928\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 18 17 18 18 18 19 18 19 19\nmemory %: 34 34 34 34 33 34 34 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 85 85 85 85 85 85 85\nresponse ms: 176 193 1361 1346 1347 1246 1366 1378 1357\nrequests/s: 16 14 14 14 15 15 16 16 16"
+      },
+      {
+       "tool": "logs",
+       "service": "bank-api",
+       "result": "bank-api belongs to another company, so its logs can't be read."
+      },
+      {
+       "tool": "calls",
+       "service": "bank-api",
+       "result": "In the last 10 minutes\npayments calls bank-api: 95% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:14 Ana released login v9.4.0\n14:21 Lucie released website v5.38.0\n14:22 Lucie changed settings for catalogue\n14:22 Lucie released checkout v8.7.0"
+      },
+      {
+       "tool": "calls",
+       "service": "payments",
+       "result": "In the last 10 minutes\npayments calls bank-api: 95% of calls failing\ncheckout calls payments: 99% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 100% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      }
+     ],
+     "said": "bank-api, provider down: The external bank-api service is failing, causing a cascade of timeouts up the call chain through payments, checkout, and gateway.",
+     "final": "bank-api, provider down"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 57 58 179 179 180 178 179 179 179\nrequests/s: 107 95 92 94 98 103 106 108 108\ncpu %: 38 36 34 33 37 34 38 37 37\nmemory %: 41 41 41 40 41 41 41 40 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:09 info: Reloaded feature flags\n14:15 warn: Clock drift of 40 ms corrected\n14:27 error: Timed out waiting for checkout\n14:29 error: Timed out waiting for checkout\n14:47 info: Health check ok\n14:54 error: Timed out waiting for checkout\n14:57 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "checkout",
+       "result": "checkout, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 99 99 99 99 99 99 99\nresponse ms: 142 151 965 963 962 962 961 962 966\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 31 27 28 27 27 30 30 29 29\nmemory %: 42 43 43 42 43 43 42 43 43\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:15 warn: Cookie without a session, starting a new one\n14:22 info: Finished scheduled clean-up\n14:25 error: Timed out waiting for payments\n14:38 info: Health check ok\n14:42 error: Timed out waiting for payments\n14:44 error: Timed out waiting for payments\n14:50 info: Reloaded feature flags"
+      },
+      {
+       "tool": "metrics",
+       "service": "payments",
+       "result": "payments, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 95 95 95 95 95 95 95\nresponse ms: 134 147 931 930 932 932 928 928 928\nrequests/s: 16 14 14 14 15 15 16 16 16\ncpu %: 18 17 18 18 18 19 18 19 19\nmemory %: 34 34 34 34 33 34 34 34 34\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "bank-api",
+       "result": "bank-api, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 85 85 85 85 85 85 85\nresponse ms: 176 193 1361 1346 1347 1246 1366 1378 1357\nrequests/s: 16 14 14 14 15 15 16 16 16"
+      },
+      {
+       "tool": "logs",
+       "service": "bank-api",
+       "result": "bank-api belongs to another company, so its logs can't be read."
+      },
+      {
+       "tool": "calls",
+       "service": "bank-api",
+       "result": "In the last 10 minutes\npayments calls bank-api: 95% of calls failing"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:14 Ana released login v9.4.0\n14:21 Lucie released website v5.38.0\n14:22 Lucie changed settings for catalogue\n14:22 Lucie released checkout v8.7.0"
+      },
+      {
+       "tool": "calls",
+       "service": "payments",
+       "result": "In the last 10 minutes\npayments calls bank-api: 95% of calls failing\ncheckout calls payments: 99% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 0% of calls failing\ngateway calls checkout: 100% of calls failing\nwebsite calls gateway: 16% of calls failing"
+      }
+     ],
+     "said": "bank-api, provider down: The external bank-api service is failing, causing a cascade of timeouts up the call chain through payments, checkout, and gateway.",
+     "final": "bank-api, provider down"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 127,
+   "cause": "bad release",
+   "service": "basket",
+   "answer": {
+    "service": "basket",
+    "cause": "bad release",
+    "reason": "bad release"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:09 info: Reloaded feature flags\n14:20 info: Reloaded feature flags\n14:31 error: gateway answered 500\n14:40 warn: Deprecated call to /v1/items\n14:41 error: gateway answered 500\n14:55 error: gateway answered 500\n14:55 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:12 info: Reloaded feature flags\n14:31 error: basket answered 500\n14:45 info: Reloaded feature flags\n14:53 error: basket answered 500\n14:57 info: Health check ok\n14:59 error: basket answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:06 warn: Retrying once after a slow response\n14:08 info: Reloaded feature flags\n14:11 info: Finished scheduled clean-up\n14:27 error: TypeError: 'price' is undefined in applyDiscount\n14:33 error: NullPointerException in SessionMapper.load\n14:38 info: Reloaded feature flags\n14:41 error: NullPointerException in SessionMapper.load"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 42 42 42 41 42 42 41\nresponse ms: 18 18 19 19 20 19 20 20 18\nrequests/s: 39 43 42 40 38 37 37 37 38\ncpu %: 21 23 23 24 24 22 22 23 23\nmemory %: 36 36 35 36 36 36 35 36 36\nrestarts: none"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:07 Lucie released email v3.17.0\n14:20 Joon changed settings for payments\n14:20 Omar changed settings for gateway\n14:23 Joon released basket v3.22.0"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 0% of calls failing\ngateway calls basket: 42% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "login",
+       "result": "14:04 info: Reloaded feature flags\n14:15 info: Rotated log file\n14:19 info: Reloaded feature flags"
+      },
+      {
+       "tool": "logs",
+       "service": "catalogue",
+       "result": "14:16 info: Finished scheduled clean-up\n14:46 info: Health check ok\n14:59 info: Rotated log file"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:03 info: Health check ok\n14:09 info: Finished scheduled clean-up\n14:18 info: Finished scheduled clean-up\n14:43 warn: Clock drift of 40 ms corrected"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:12 info: Finished scheduled clean-up\n14:23 info: Reloaded feature flags\n14:38 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "payments",
+       "result": "14:12 info: Finished scheduled clean-up\n14:25 info: Health check ok\n14:35 info: Rotated log file"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:34 info: Rotated log file\n14:43 info: Rotated log file\n14:55 info: Reloaded feature flags"
+      }
+     ],
+     "said": "basket, bad release: The basket service is returning 500 errors due to a bug introduced in the recently released version (v3.22.0) at 14:23, which caused undefined variable errors in the applyDiscount and SessionMapper functions.",
+     "final": "basket, bad release"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:09 info: Reloaded feature flags\n14:20 info: Reloaded feature flags\n14:31 error: gateway answered 500\n14:40 warn: Deprecated call to /v1/items\n14:41 error: gateway answered 500\n14:55 error: gateway answered 500\n14:55 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:12 info: Reloaded feature flags\n14:31 error: basket answered 500\n14:45 info: Reloaded feature flags\n14:53 error: basket answered 500\n14:57 info: Health check ok\n14:59 error: basket answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:06 warn: Retrying once after a slow response\n14:08 info: Reloaded feature flags\n14:11 info: Finished scheduled clean-up\n14:27 error: TypeError: 'price' is undefined in applyDiscount\n14:33 error: NullPointerException in SessionMapper.load\n14:38 info: Reloaded feature flags\n14:41 error: NullPointerException in SessionMapper.load"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 42 42 42 41 42 42 41\nresponse ms: 18 18 19 19 20 19 20 20 18\nrequests/s: 39 43 42 40 38 37 37 37 38\ncpu %: 21 23 23 24 24 22 22 23 23\nmemory %: 36 36 35 36 36 36 35 36 36\nrestarts: none"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:07 Lucie released email v3.17.0\n14:20 Joon changed settings for payments\n14:20 Omar changed settings for gateway\n14:23 Joon released basket v3.22.0"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 0% of calls failing\ngateway calls basket: 42% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "login",
+       "result": "14:04 info: Reloaded feature flags\n14:15 info: Rotated log file\n14:19 info: Reloaded feature flags"
+      },
+      {
+       "tool": "logs",
+       "service": "catalogue",
+       "result": "14:16 info: Finished scheduled clean-up\n14:46 info: Health check ok\n14:59 info: Rotated log file"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:03 info: Health check ok\n14:09 info: Finished scheduled clean-up\n14:18 info: Finished scheduled clean-up\n14:43 warn: Clock drift of 40 ms corrected"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:12 info: Finished scheduled clean-up\n14:23 info: Reloaded feature flags\n14:38 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "payments",
+       "result": "14:12 info: Finished scheduled clean-up\n14:25 info: Health check ok\n14:35 info: Rotated log file"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:34 info: Rotated log file\n14:43 info: Rotated log file\n14:55 info: Reloaded feature flags"
+      }
+     ],
+     "said": "basket, bad release: The basket service is returning 500 errors due to a bug introduced in the recently released version (v3.22.0) at 14:23, which caused undefined variable errors in the applyDiscount and SessionMapper functions.",
+     "final": "basket, bad release"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:09 info: Reloaded feature flags\n14:20 info: Reloaded feature flags\n14:31 error: gateway answered 500\n14:40 warn: Deprecated call to /v1/items\n14:41 error: gateway answered 500\n14:55 error: gateway answered 500\n14:55 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:12 info: Reloaded feature flags\n14:31 error: basket answered 500\n14:45 info: Reloaded feature flags\n14:53 error: basket answered 500\n14:57 info: Health check ok\n14:59 error: basket answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:06 warn: Retrying once after a slow response\n14:08 info: Reloaded feature flags\n14:11 info: Finished scheduled clean-up\n14:27 error: TypeError: 'price' is undefined in applyDiscount\n14:33 error: NullPointerException in SessionMapper.load\n14:38 info: Reloaded feature flags\n14:41 error: NullPointerException in SessionMapper.load"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 42 42 42 41 42 42 41\nresponse ms: 18 18 19 19 20 19 20 20 18\nrequests/s: 39 43 42 40 38 37 37 37 38\ncpu %: 21 23 23 24 24 22 22 23 23\nmemory %: 36 36 35 36 36 36 35 36 36\nrestarts: none"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:07 Lucie released email v3.17.0\n14:20 Joon changed settings for payments\n14:20 Omar changed settings for gateway\n14:23 Joon released basket v3.22.0"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 0% of calls failing\ngateway calls basket: 42% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "login",
+       "result": "14:04 info: Reloaded feature flags\n14:15 info: Rotated log file\n14:19 info: Reloaded feature flags"
+      },
+      {
+       "tool": "logs",
+       "service": "catalogue",
+       "result": "14:16 info: Finished scheduled clean-up\n14:46 info: Health check ok\n14:59 info: Rotated log file"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:03 info: Health check ok\n14:09 info: Finished scheduled clean-up\n14:18 info: Finished scheduled clean-up\n14:43 warn: Clock drift of 40 ms corrected"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:12 info: Finished scheduled clean-up\n14:23 info: Reloaded feature flags\n14:38 info: Health check ok"
+      },
+      {
+       "tool": "logs",
+       "service": "payments",
+       "result": "14:12 info: Finished scheduled clean-up\n14:25 info: Health check ok\n14:35 info: Rotated log file"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:34 info: Rotated log file\n14:43 info: Rotated log file\n14:55 info: Reloaded feature flags"
+      }
+     ],
+     "said": "basket, bad release: The basket service is returning 500 errors due to a bug introduced in the recently released version (v3.22.0) at 14:23, which caused undefined variable errors in the applyDiscount and SessionMapper functions.",
+     "final": "basket, bad release"
+    }
+   ],
+   "model_calls": 42
+  },
+  {
+   "seed": 131,
+   "cause": "expired certificate",
+   "service": "search",
+   "answer": {
+    "service": "search",
+    "cause": "expired certificate",
+    "reason": "expired certificate"
+   },
+   "service_right": true,
+   "right": true,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 8 29 29 29 29 29 29\nresponse ms: 53 51 53 53 53 52 53 53 53\nrequests/s: 103 92 95 99 103 107 108 107 105\ncpu %: 30 30 28 30 30 32 31 31 32\nmemory %: 45 46 46 45 45 45 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 8 28 28 28 28 29 29\nresponse ms: 57 56 56 58 57 57 58 57 57\nrequests/s: 103 92 95 99 103 107 108 107 105\ncpu %: 34 35 33 36 35 36 37 36 37\nmemory %: 41 40 41 41 40 41 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:08 info: Finished scheduled clean-up\n14:30 info: Health check ok\n14:37 error: Could not connect to search: certificate has expired\n14:39 info: Finished scheduled clean-up\n14:56 error: Could not connect to search: certificate has expired\n14:59 error: Could not connect to search: certificate has expired"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 48 48 48 50 46 47 48 47 49\nrequests/s: 31 28 28 30 31 32 32 32 31\ncpu %: 43 40 40 44 43 45 44 46 42\nmemory %: 56 56 55 56 56 55 55 56 55\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:01 info: Rotated log file\n14:07 info: Health check ok\n14:24 info: Health check ok\n14:52 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:24 Omar changed settings for basket\n14:26 Joon released basket v5.9.0\n14:27 Omar changed settings for email\n14:28 Ana changed settings for checkout"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 92% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 28% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 92% of calls failing"
+      }
+     ],
+     "said": "search, expired certificate: The search service's security certificate expired, preventing the gateway from establishing connections to it. This caused the gateway to fail 92% of its calls to search, which in turn led to the website experiencing a 29% error rate.",
+     "final": "search, expired certificate"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 8 29 29 29 29 29 29\nresponse ms: 53 51 53 53 53 52 53 53 53\nrequests/s: 103 92 95 99 103 107 108 107 105\ncpu %: 30 30 28 30 30 32 31 31 32\nmemory %: 45 46 46 45 45 45 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 8 28 28 28 28 29 29\nresponse ms: 57 56 56 58 57 57 58 57 57\nrequests/s: 103 92 95 99 103 107 108 107 105\ncpu %: 34 35 33 36 35 36 37 36 37\nmemory %: 41 40 41 41 40 41 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:08 info: Finished scheduled clean-up\n14:30 info: Health check ok\n14:37 error: Could not connect to search: certificate has expired\n14:39 info: Finished scheduled clean-up\n14:56 error: Could not connect to search: certificate has expired\n14:59 error: Could not connect to search: certificate has expired"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 48 48 48 50 46 47 48 47 49\nrequests/s: 31 28 28 30 31 32 32 32 31\ncpu %: 43 40 40 44 43 45 44 46 42\nmemory %: 56 56 55 56 56 55 55 56 55\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:01 info: Rotated log file\n14:07 info: Health check ok\n14:24 info: Health check ok\n14:52 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:24 Omar changed settings for basket\n14:26 Joon released basket v5.9.0\n14:27 Omar changed settings for email\n14:28 Ana changed settings for checkout"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 92% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 28% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 92% of calls failing"
+      }
+     ],
+     "said": "search, expired certificate: The search service's security certificate expired, preventing the gateway from establishing connections to it. This caused the gateway to fail 92% of its calls to search, which in turn led to the website experiencing a 29% error rate.",
+     "final": "search, expired certificate"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 8 29 29 29 29 29 29\nresponse ms: 53 51 53 53 53 52 53 53 53\nrequests/s: 103 92 95 99 103 107 108 107 105\ncpu %: 30 30 28 30 30 32 31 31 32\nmemory %: 45 46 46 45 45 45 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 8 28 28 28 28 29 29\nresponse ms: 57 56 56 58 57 57 58 57 57\nrequests/s: 103 92 95 99 103 107 108 107 105\ncpu %: 34 35 33 36 35 36 37 36 37\nmemory %: 41 40 41 41 40 41 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:08 info: Finished scheduled clean-up\n14:30 info: Health check ok\n14:37 error: Could not connect to search: certificate has expired\n14:39 info: Finished scheduled clean-up\n14:56 error: Could not connect to search: certificate has expired\n14:59 error: Could not connect to search: certificate has expired"
+      },
+      {
+       "tool": "metrics",
+       "service": "search",
+       "result": "search, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 48 48 48 50 46 47 48 47 49\nrequests/s: 31 28 28 30 31 32 32 32 31\ncpu %: 43 40 40 44 43 45 44 46 42\nmemory %: 56 56 55 56 56 55 55 56 55\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "search",
+       "result": "14:01 info: Rotated log file\n14:07 info: Health check ok\n14:24 info: Health check ok\n14:52 warn: Retrying once after a slow response"
+      },
+      {
+       "tool": "changes",
+       "service": null,
+       "result": "14:24 Omar changed settings for basket\n14:26 Joon released basket v5.9.0\n14:27 Omar changed settings for email\n14:28 Ana changed settings for checkout"
+      },
+      {
+       "tool": "calls",
+       "service": "gateway",
+       "result": "In the last 10 minutes\ngateway calls login: 0% of calls failing\ngateway calls catalogue: 0% of calls failing\ngateway calls basket: 0% of calls failing\ngateway calls search: 92% of calls failing\ngateway calls checkout: 1% of calls failing\nwebsite calls gateway: 28% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "search",
+       "result": "In the last 10 minutes\nsearch calls search-index: 0% of calls failing\ngateway calls search: 92% of calls failing"
+      }
+     ],
+     "said": "search, expired certificate: The search service's security certificate expired, preventing the gateway from establishing connections to it. This caused the gateway to fail 92% of its calls to search, which in turn led to the website experiencing a 29% error rate.",
+     "final": "search, expired certificate"
+    }
+   ],
+   "model_calls": 33
+  },
+  {
+   "seed": 135,
+   "cause": "connections used up",
+   "service": "orders-db",
+   "answer": {
+    "service": "stock",
+    "cause": "connections used up",
+    "reason": "The root cause is that the `stock` service is holding onto too many connections to `orders-db`, exhausting the connection pool and causing failures for other services like `basket` and `checkout`. This is a 'connections used up' issue."
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:19 info: Rotated log file\n14:31 info: Finished scheduled clean-up\n14:51 error: gateway answered 500\n14:53 error: gateway answered 500\n14:54 info: Finished scheduled clean-up\n14:59 error: gateway answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:25 info: Health check ok\n14:35 error: checkout answered 500\n14:37 info: Reloaded feature flags\n14:39 info: Finished scheduled clean-up\n14:52 error: basket answered 500\n14:52 error: checkout answered 500\n14:55 error: basket answered 500\n14:58 error: basket answered 500\n14:58 error: checkout answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:02 info: Health check ok\n14:09 warn: Cookie without a session, starting a new one\n14:13 info: Rotated log file\n14:33 info: Health check ok\n14:37 error: orders-db refused the connection: too many clients\n14:37 error: stock answered 500\n14:39 error: orders-db refused the connection: too many clients\n14:45 error: orders-db refused the connection: too many clients\n14:47 error: stock answered 500\n14:51 error: stock answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 12 11 10 10 11 11 12 10\nrequests/s: 40 36 37 39 40 42 42 42 41\ncpu %: 43 39 39 39 39 39 42 42 43\nmemory %: 65 65 65 65 65 65 65 65 65\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "orders-db",
+       "result": "In the last 10 minutes\nbasket calls orders-db: 62% of calls failing\ncheckout calls orders-db: 30% of calls failing\nstock calls orders-db: 62% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:36 error: orders-db refused the connection: too many clients\n14:37 error: orders-db refused the connection: too many clients\n14:38 info: Rotated log file\n14:39 info: Reloaded feature flags\n14:51 info: Rotated log file\n14:58 error: orders-db refused the connection: too many clients"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:38 error: orders-db refused the connection: too many clients\n14:38 info: Reloaded feature flags\n14:48 error: orders-db refused the connection: too many clients\n14:48 info: Health check ok\n14:57 error: orders-db refused the connection: too many clients\n14:57 info: Health check ok"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 0 5 19 19 19 19 19\nresponse ms: 18 20 19 19 19 20 19 20 19\nrequests/s: 41 37 38 40 41 43 43 43 42\ncpu %: 23 21 22 22 23 22 23 23 23\nmemory %: 35 36 35 36 35 36 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 13 50 50 50 50 50\nresponse ms: 26 27 25 24 26 25 24 25 26\nrequests/s: 15 14 14 15 15 16 16 16 16\ncpu %: 24 24 24 23 24 24 26 24 24\nmemory %: 36 37 37 37 37 37 37 37 37\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 62% of calls failing\ncheckout calls stock: 50% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 62% of calls failing\ngateway calls basket: 19% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 50% of calls failing\ncheckout calls orders-db: 30% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 65% of calls failing"
+      }
+     ],
+     "said": "stock, connections used up: The root cause is that the `stock` service is holding onto too many connections to `orders-db`, exhausting the connection pool and causing failures for other services like `basket` and `checkout`. This is a 'connections used up' issue.",
+     "final": "stock, connections used up"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:19 info: Rotated log file\n14:31 info: Finished scheduled clean-up\n14:51 error: gateway answered 500\n14:53 error: gateway answered 500\n14:54 info: Finished scheduled clean-up\n14:59 error: gateway answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:25 info: Health check ok\n14:35 error: checkout answered 500\n14:37 info: Reloaded feature flags\n14:39 info: Finished scheduled clean-up\n14:52 error: basket answered 500\n14:52 error: checkout answered 500\n14:55 error: basket answered 500\n14:58 error: basket answered 500\n14:58 error: checkout answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:02 info: Health check ok\n14:09 warn: Cookie without a session, starting a new one\n14:13 info: Rotated log file\n14:33 info: Health check ok\n14:37 error: orders-db refused the connection: too many clients\n14:37 error: stock answered 500\n14:39 error: orders-db refused the connection: too many clients\n14:45 error: orders-db refused the connection: too many clients\n14:47 error: stock answered 500\n14:51 error: stock answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 12 11 10 10 11 11 12 10\nrequests/s: 40 36 37 39 40 42 42 42 41\ncpu %: 43 39 39 39 39 39 42 42 43\nmemory %: 65 65 65 65 65 65 65 65 65\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "orders-db",
+       "result": "In the last 10 minutes\nbasket calls orders-db: 62% of calls failing\ncheckout calls orders-db: 30% of calls failing\nstock calls orders-db: 62% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:36 error: orders-db refused the connection: too many clients\n14:37 error: orders-db refused the connection: too many clients\n14:38 info: Rotated log file\n14:39 info: Reloaded feature flags\n14:51 info: Rotated log file\n14:58 error: orders-db refused the connection: too many clients"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:38 error: orders-db refused the connection: too many clients\n14:38 info: Reloaded feature flags\n14:48 error: orders-db refused the connection: too many clients\n14:48 info: Health check ok\n14:57 error: orders-db refused the connection: too many clients\n14:57 info: Health check ok"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 0 5 19 19 19 19 19\nresponse ms: 18 20 19 19 19 20 19 20 19\nrequests/s: 41 37 38 40 41 43 43 43 42\ncpu %: 23 21 22 22 23 22 23 23 23\nmemory %: 35 36 35 36 35 36 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 13 50 50 50 50 50\nresponse ms: 26 27 25 24 26 25 24 25 26\nrequests/s: 15 14 14 15 15 16 16 16 16\ncpu %: 24 24 24 23 24 24 26 24 24\nmemory %: 36 37 37 37 37 37 37 37 37\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 62% of calls failing\ncheckout calls stock: 50% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 62% of calls failing\ngateway calls basket: 19% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 50% of calls failing\ncheckout calls orders-db: 30% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 65% of calls failing"
+      }
+     ],
+     "said": "stock, connections used up: The root cause is that the `stock` service is holding onto too many connections to `orders-db`, exhausting the connection pool and causing failures for other services like `basket` and `checkout`. This is a 'connections used up' issue.",
+     "final": "stock, connections used up"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:19 info: Rotated log file\n14:31 info: Finished scheduled clean-up\n14:51 error: gateway answered 500\n14:53 error: gateway answered 500\n14:54 info: Finished scheduled clean-up\n14:59 error: gateway answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "gateway",
+       "result": "14:25 info: Health check ok\n14:35 error: checkout answered 500\n14:37 info: Reloaded feature flags\n14:39 info: Finished scheduled clean-up\n14:52 error: basket answered 500\n14:52 error: checkout answered 500\n14:55 error: basket answered 500\n14:58 error: basket answered 500\n14:58 error: checkout answered 500"
+      },
+      {
+       "tool": "logs",
+       "service": "checkout",
+       "result": "14:02 info: Health check ok\n14:09 warn: Cookie without a session, starting a new one\n14:13 info: Rotated log file\n14:33 info: Health check ok\n14:37 error: orders-db refused the connection: too many clients\n14:37 error: stock answered 500\n14:39 error: orders-db refused the connection: too many clients\n14:45 error: orders-db refused the connection: too many clients\n14:47 error: stock answered 500\n14:51 error: stock answered 500"
+      },
+      {
+       "tool": "metrics",
+       "service": "orders-db",
+       "result": "orders-db, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 0 0 0\nresponse ms: 11 12 11 10 10 11 11 12 10\nrequests/s: 40 36 37 39 40 42 42 42 41\ncpu %: 43 39 39 39 39 39 42 42 43\nmemory %: 65 65 65 65 65 65 65 65 65\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "orders-db",
+       "result": "In the last 10 minutes\nbasket calls orders-db: 62% of calls failing\ncheckout calls orders-db: 30% of calls failing\nstock calls orders-db: 62% of calls failing"
+      },
+      {
+       "tool": "logs",
+       "service": "basket",
+       "result": "14:36 error: orders-db refused the connection: too many clients\n14:37 error: orders-db refused the connection: too many clients\n14:38 info: Rotated log file\n14:39 info: Reloaded feature flags\n14:51 info: Rotated log file\n14:58 error: orders-db refused the connection: too many clients"
+      },
+      {
+       "tool": "logs",
+       "service": "stock",
+       "result": "14:38 error: orders-db refused the connection: too many clients\n14:38 info: Reloaded feature flags\n14:48 error: orders-db refused the connection: too many clients\n14:48 info: Health check ok\n14:57 error: orders-db refused the connection: too many clients\n14:57 info: Health check ok"
+      },
+      {
+       "tool": "metrics",
+       "service": "basket",
+       "result": "basket, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 0 5 19 19 19 19 19\nresponse ms: 18 20 19 19 19 20 19 20 19\nrequests/s: 41 37 38 40 41 43 43 43 42\ncpu %: 23 21 22 22 23 22 23 23 23\nmemory %: 35 36 35 36 35 36 36 36 36\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "stock",
+       "result": "stock, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 13 50 50 50 50 50\nresponse ms: 26 27 25 24 26 25 24 25 26\nrequests/s: 15 14 14 15 15 16 16 16 16\ncpu %: 24 24 24 23 24 24 26 24 24\nmemory %: 36 37 37 37 37 37 37 37 37\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "stock",
+       "result": "In the last 10 minutes\nstock calls orders-db: 62% of calls failing\ncheckout calls stock: 50% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "basket",
+       "result": "In the last 10 minutes\nbasket calls cache: 0% of calls failing\nbasket calls orders-db: 62% of calls failing\ngateway calls basket: 19% of calls failing"
+      },
+      {
+       "tool": "calls",
+       "service": "checkout",
+       "result": "In the last 10 minutes\ncheckout calls payments: 0% of calls failing\ncheckout calls stock: 50% of calls failing\ncheckout calls orders-db: 30% of calls failing\ncheckout calls email: 0% of calls failing\ngateway calls checkout: 65% of calls failing"
+      }
+     ],
+     "said": "stock, connections used up: The root cause is that the `stock` service is holding onto too many connections to `orders-db`, exhausting the connection pool and causing failures for other services like `basket` and `checkout`. This is a 'connections used up' issue.",
+     "final": "stock, connections used up"
+    }
+   ],
+   "model_calls": 42
+  }
+ ]
+}
