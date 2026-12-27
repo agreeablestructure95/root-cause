@@ -1,0 +1,62 @@
+name: Experiment
+# Starts when experiments/plan.json changes. The models run on GitHub's own machines, so this needs no key.
+on: { push: { branches: [main], paths: [experiments/plan.json] } }
+permissions: { contents: write }
+concurrency: { group: "experiment-${{ github.sha }}" }
+env: { LLAMA: 3aac6b7107c80316abaf2920ec48f579485fca27 }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs: { plan: "${{ steps.plan.outputs.plan }}", set: "${{ steps.plan.outputs.set }}", id: "${{ steps.plan.outputs.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: python experiments/expand.py >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: server, key: "llama-${{ env.LLAMA }}-portable" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git init -q llama && cd llama && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp $LLAMA && git checkout -q FETCH_HEAD
+          # the machine that builds may not be the machine that runs, so pick instructions every x64 runner has
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          cmake --build build --target llama-server -j4 && mkdir -p ../server && cp build/bin/llama-server ../server/
+      - uses: actions/upload-artifact@v4
+        with: { name: server, path: server }
+  run:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { include: "${{ fromJson(needs.build.outputs.plan) }}" } }
+    name: "${{ matrix.file }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: server, path: server }
+      - env: { FILES: "${{ matrix.files }}", NAMES: "${{ matrix.names }}" }
+        run: |
+          chmod +x server/llama-server; urls=""; port=8080; IFS=','
+          for f in $FILES; do
+            curl -sfL --retry 5 -o $port.gguf "https://huggingface.co/$f"
+            ./server/llama-server -m $port.gguf --port $port --jinja -c 12288 -np 1 -t 4 > $port.log 2>&1 &
+            timeout 300 sh -c "until curl -sf localhost:$port/health; do sleep 2; done" || { tail -n 40 $port.log; exit 1; }
+            urls="$urls${urls:+,}http://127.0.0.1:$port/v1"; port=$((port+1))
+          done
+          python -m rootcause.run --setup "${{ matrix.setup }}" --models "$urls" --names "$NAMES" --set "${{ needs.build.outputs.set }}" --part "${{ matrix.part }}" --out "out/${{ matrix.file }}.json" || { tail -n 40 *.log; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "run-${{ matrix.file }}", path: out, if-no-files-found: ignore }
+  collect:
+    needs: [build, run]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: run-*, path: "runs/${{ needs.build.outputs.id }}", merge-multiple: true }
+      # raw runs go to a branch of their own, one folder per experiment
+      - run: |
+          git init -q store && cd store && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin runs && git checkout -q -b runs FETCH_HEAD || git checkout -q --orphan runs
+          mkdir -p runs && cp -r ../runs/* runs/ && git add . && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "${{ needs.build.outputs.id }}" && git push -q origin runs
