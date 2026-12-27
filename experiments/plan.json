@@ -1,1 +1,1 @@
-{"id": "practice-1", "set": "practice", "parts": 1, "teams": [["Granite 4.2 3B"], ["Qwen3.5 4B"], ["Gemma 4 E4B"]], "setups": ["alone", "specialists", "relay", "vote"]}
+{"id": "held-out-1", "set": "held-out", "parts": 4, "teams": [["Qwen3.5 4B"], ["Gemma 4 E4B"], ["Granite 4.2 3B"], ["Qwen3.5 4B", "Gemma 4 E4B", "Granite 4.2 3B"]], "setups": ["alone", "specialists", "relay", "vote", "rich"]}

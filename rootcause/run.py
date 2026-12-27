@@ -6,7 +6,7 @@ from .shop import KINDS, WHERE, build
 
 def cases(which):
     """Every kind of outage equally often. Practice and held-out outages come from different seeds."""
-    n, base = {"practice": (1, 9000), "held-out": (6, 100)}[which]; out = []
+    n, base = {"practice": (1, 9000), "held-out": (4, 100)}[which]; out = []
     for i in range(n):
         for j, k in enumerate(KINDS): w = WHERE[k]; out.append((base + i * len(KINDS) + j, k, w[(i + (0 if which == "held-out" else 2)) % len(w)]))
     return out

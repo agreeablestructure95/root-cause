@@ -50,13 +50,17 @@ def relay(models, shop, seed=0):
         said = "" if last else report(m, chat, seed); known += f"{who}: {said}\n"; team.append({"who": who, "looks": seen, "said": said})
     return decide(m, chat, seed), team
 
-def vote(models, shop, seed=0):
+def vote(models, shop, seed=0, each=LOOKS // 3):
     """Three people look on their own, say what they think, hear each other, and vote."""
     team, first = [], []
-    for i, who in enumerate(("Ana", "Joon", "Femi")): m = models[i % len(models)]; chat, seen = investigate(m, shop, "Two colleagues are investigating separately. You will compare notes afterwards.", LOOKS // 3, seed=seed + i); v = decide(m, chat, seed); first.append((m, chat, v)); team.append({"who": who, "looks": seen, "said": f"{v['service']}, {v['cause']}: {v['reason']}"})
+    for i, who in enumerate(("Ana", "Joon", "Femi")): m = models[i % len(models)]; chat, seen = investigate(m, shop, "Two colleagues are investigating separately. You will compare notes afterwards.", each, seed=seed + i); v = decide(m, chat, seed); first.append((m, chat, v)); team.append({"who": who, "looks": seen, "said": f"{v['service']}, {v['cause']}: {v['reason']}"})
     notes = "\n".join(f"{t['who']}: {t['said']}" for t in team); final = [decide(m, chat, seed, f"Your colleagues' conclusions, each from different looks:\n{notes}\n\nWeigh their evidence against yours and give your final answer as JSON: reason, service, cause.") for m, chat, _ in first]
     for t, v in zip(team, final): t["final"] = f"{v['service']}, {v['cause']}"
     count = Counter((v["service"], v["cause"]) for v in final); best = max(count.values()); return next(v for v in final if count[v["service"], v["cause"]] == best), team
+
+def rich_vote(models, shop, seed=0):
+    """The same vote, but nobody shares a budget: three times the looks of anyone else. Separates "teams are worse" from "a third of the budget is worse"."""
+    return vote(models, shop, seed, LOOKS)
 
 # ---- no AI at all: the two rules of thumb a person would try first --------------------------
 def loudest(shop):
@@ -72,5 +76,5 @@ def follow(shop):
         if re.search("certificate has expired", logs(shop, up)): return {"service": at, "cause": "expired certificate", "reason": "The caller's log says so."}, looks
     text = logs(shop, at); looks.append({"tool": "logs", "service": at}); cause = "provider down" if at == "bank-api" else next((c for w, c in WORDS if w in text), "bad release"); return {"service": at, "cause": cause, "reason": "It is the last one failing."}, looks
 
-SETUPS = {"alone": ("One agent", alone), "specialists": ("Three specialists and a lead", specialists), "relay": ("A relay of three", relay), "vote": ("Three who vote", vote)}
+SETUPS = {"alone": ("One agent", alone), "specialists": ("Three specialists and a lead", specialists), "relay": ("A relay of three", relay), "vote": ("Three who vote", vote), "rich": ("Three who vote, each with a full budget", rich_vote)}
 RULES = {"loudest": ("Blame the loudest", loudest), "follow": ("Follow the failing calls", follow)}
