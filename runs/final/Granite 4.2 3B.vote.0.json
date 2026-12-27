@@ -1,0 +1,873 @@
+{
+ "setup": "vote",
+ "names": [
+  "Granite 4.2 3B"
+ ],
+ "set": "held-out",
+ "cases": [
+  {
+   "seed": 100,
+   "cause": "bad release",
+   "service": "gateway",
+   "answer": {
+    "service": "gateway",
+    "cause": "expired certificate",
+    "reason": "gateway error rate matches website error rate; gateway and website both show 48% failure rate in the last 10 minutes, while catalogue shows intermittent errors but not matching the pattern."
+   },
+   "service_right": true,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 48 48 48 48 48 48 48\nresponse ms: 53 53 54 50 52 51 52 52 51\nrequests/s: 99 92 98 103 106 108 107 104 101\ncpu %: 30 30 31 29 33 33 31 31 31\nmemory %: 45 46 45 45 45 46 45 45 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 48% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 48 48 48 48 48 48 48\nresponse ms: 57 57 58 56 58 57 58 58 57\nrequests/s: 99 92 98 103 106 108 107 104 101\ncpu %: 36 33 35 38 38 39 37 36 37\nmemory %: 41 41 40 40 40 41 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 1 0 1 1 0 0\nresponse ms: 23 25 24 23 25 25 24 25 24\nrequests/s: 69 65 69 72 74 76 75 73 71\ncpu %: 39 39 38 40 38 42 38 39 40\nmemory %: 51 51 51 51 50 50 51 50 50\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, connections used up: The catalogue service is experiencing intermittent errors that are causing the website to fail.",
+     "final": "gateway, expired certificate"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 48 48 48 48 48 48 48\nresponse ms: 53 53 54 50 52 51 52 52 51\nrequests/s: 99 92 98 103 106 108 107 104 101\ncpu %: 30 30 31 29 33 33 31 31 31\nmemory %: 45 46 45 45 45 46 45 45 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 48% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 48 48 48 48 48 48 48\nresponse ms: 57 57 58 56 58 57 58 58 57\nrequests/s: 99 92 98 103 106 108 107 104 101\ncpu %: 36 33 35 38 38 39 37 36 37\nmemory %: 41 41 40 40 40 41 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "catalogue",
+       "result": "In the last 10 minutes\ncatalogue calls cache: 0% of calls failing\ncatalogue calls catalogue-db: 0% of calls failing\ngateway calls catalogue: 0% of calls failing"
+      }
+     ],
+     "said": "gateway, expired certificate: The gateway is failing, causing all downstream services (website, catalogue, search, basket, checkout) to appear broken, even though they are otherwise healthy.",
+     "final": "gateway, expired certificate"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 48 48 48 48 48 48 48\nresponse ms: 53 53 54 50 52 51 52 52 51\nrequests/s: 99 92 98 103 106 108 107 104 101\ncpu %: 30 30 31 29 33 33 31 31 31\nmemory %: 45 46 45 45 45 46 45 45 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 48% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 48 48 48 48 48 48 48\nresponse ms: 57 57 58 56 58 57 58 58 57\nrequests/s: 99 92 98 103 106 108 107 104 101\ncpu %: 36 33 35 38 38 39 37 36 37\nmemory %: 41 41 40 40 40 41 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "catalogue",
+       "result": "In the last 10 minutes\ncatalogue calls cache: 0% of calls failing\ncatalogue calls catalogue-db: 0% of calls failing\ngateway calls catalogue: 0% of calls failing"
+      }
+     ],
+     "said": "gateway, expired certificate: The gateway is failing, causing all downstream services (website, catalogue, search, basket, checkout) to appear broken, even though they are otherwise healthy.",
+     "final": "gateway, expired certificate"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 104,
+   "cause": "expired certificate",
+   "service": "payments",
+   "answer": {
+    "service": "gateway",
+    "cause": "slow query",
+    "reason": "gateway slow query"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 2 16 16 16 16 16 16 16\nresponse ms: 53 52 54 53 52 50 53 52 51\nrequests/s: 96 107 106 102 98 94 92 92 94\ncpu %: 30 33 33 30 31 28 28 28 29\nmemory %: 46 46 45 46 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 57 57 59 57 55 56 57 56 56\nrequests/s: 96 107 106 102 98 94 92 92 94\ncpu %: 33 36 35 35 36 33 34 34 36\nmemory %: 41 40 40 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 0 0 0 0 0 1\nresponse ms: 24 24 25 24 25 23 25 24 23\nrequests/s: 67 75 74 72 69 66 65 65 66\ncpu %: 37 41 38 38 38 35 37 38 39\nmemory %: 51 50 51 51 50 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway service is failing 16% of calls, which is the same as the website's error rate, and the gateway's error rate is higher than the website's, indicating the gateway is the root cause.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 2 16 16 16 16 16 16 16\nresponse ms: 53 52 54 53 52 50 53 52 51\nrequests/s: 96 107 106 102 98 94 92 92 94\ncpu %: 30 33 33 30 31 28 28 28 29\nmemory %: 46 46 45 46 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 57 57 59 57 55 56 57 56 56\nrequests/s: 96 107 106 102 98 94 92 92 94\ncpu %: 33 36 35 35 36 33 34 34 36\nmemory %: 41 40 40 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 0 0 0 0 0 1\nresponse ms: 24 24 25 24 25 23 25 24 23\nrequests/s: 67 75 74 72 69 66 65 65 66\ncpu %: 37 41 38 38 38 35 37 38 39\nmemory %: 51 50 51 51 50 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing, causing all website calls to fail, which explains the high error rate and slow response times observed at the website and gateway.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 2 16 16 16 16 16 16 16\nresponse ms: 53 52 54 53 52 50 53 52 51\nrequests/s: 96 107 106 102 98 94 92 92 94\ncpu %: 30 33 33 30 31 28 28 28 29\nmemory %: 46 46 45 46 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 16 16 16 16 16 16 16\nresponse ms: 57 57 59 57 55 56 57 56 56\nrequests/s: 96 107 106 102 98 94 92 92 94\ncpu %: 33 36 35 35 36 33 34 34 36\nmemory %: 41 40 40 41 41 41 40 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 0 0 0 0 0 1\nresponse ms: 24 24 25 24 25 23 25 24 23\nrequests/s: 67 75 74 72 69 66 65 65 66\ncpu %: 37 41 38 38 38 35 37 38 39\nmemory %: 51 50 51 51 50 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing, causing all website calls to fail, which explains the high error rate and slow response times observed at the website and gateway.",
+     "final": "gateway, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 108,
+   "cause": "connections used up",
+   "service": "orders-db",
+   "answer": {
+    "service": "gateway",
+    "cause": "slow query",
+    "reason": "gateway slow query"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 15 15 15 15 15 15 15\nresponse ms: 52 51 51 51 54 52 53 54 53\nrequests/s: 92 102 108 108 105 101 97 93 92\ncpu %: 29 32 31 30 29 30 31 30 29\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 15% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 15 15 15 15 15 15\nresponse ms: 57 57 57 57 57 58 58 57 58\nrequests/s: 92 102 108 108 105 101 97 93 92\ncpu %: 33 36 37 37 36 34 34 35 35\nmemory %: 40 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 1 1 0\nresponse ms: 25 23 24 23 23 23 24 24 24\nrequests/s: 64 71 75 75 74 71 68 65 64\ncpu %: 36 38 40 39 39 36 38 36 37\nmemory %: 50 50 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing 15% of calls, which causes the website to fail 15% of requests.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 15 15 15 15 15 15 15\nresponse ms: 52 51 51 51 54 52 53 54 53\nrequests/s: 92 102 108 108 105 101 97 93 92\ncpu %: 29 32 31 30 29 30 31 30 29\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 15% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 15 15 15 15 15 15\nresponse ms: 57 57 57 57 57 58 58 57 58\nrequests/s: 92 102 108 108 105 101 97 93 92\ncpu %: 33 36 37 37 36 34 34 35 35\nmemory %: 40 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 1 1 0\nresponse ms: 25 23 24 23 23 23 24 24 24\nrequests/s: 64 71 75 75 74 71 68 65 64\ncpu %: 36 38 40 39 39 36 38 36 37\nmemory %: 50 50 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway service is failing 15% of calls, causing the website to experience high error rates and longer response times.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 15 15 15 15 15 15 15\nresponse ms: 52 51 51 51 54 52 53 54 53\nrequests/s: 92 102 108 108 105 101 97 93 92\ncpu %: 29 32 31 30 29 30 31 30 29\nmemory %: 46 46 46 45 46 46 46 45 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 15% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 15 15 15 15 15 15 15\nresponse ms: 57 57 57 57 57 58 58 57 58\nrequests/s: 92 102 108 108 105 101 97 93 92\ncpu %: 33 36 37 37 36 34 34 35 35\nmemory %: 40 41 41 40 40 40 41 41 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 0 0 0 1 1 0\nresponse ms: 25 23 24 23 23 23 24 24 24\nrequests/s: 64 71 75 75 74 71 68 65 64\ncpu %: 36 38 40 39 39 36 38 36 37\nmemory %: 50 50 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway service is failing 15% of calls, causing the website to experience high error rates and longer response times.",
+     "final": "gateway, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 112,
+   "cause": "disk full",
+   "service": "search-index",
+   "answer": {
+    "service": "gateway",
+    "cause": "slow query",
+    "reason": "gateway slow query"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 18 17 17 17 17 17\nresponse ms: 53 53 53 53 53 54 51 54 54\nrequests/s: 95 106 107 104 100 96 93 92 93\ncpu %: 29 32 33 32 30 31 28 30 30\nmemory %: 46 46 45 46 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 17% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 17 17 17 17 17 17\nresponse ms: 57 58 57 57 57 57 56 58 59\nrequests/s: 95 106 107 104 100 96 93 92 93\ncpu %: 35 35 35 35 36 36 32 34 33\nmemory %: 40 41 41 41 40 41 40 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 0 0 0\nresponse ms: 25 25 26 25 23 24 25 25 24\nrequests/s: 66 75 75 73 70 67 65 64 65\ncpu %: 39 38 40 39 39 37 39 35 38\nmemory %: 51 51 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing consistently after 14:30, causing all website calls to fail, which explains the rising error rate and increased response time.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 18 17 17 17 17 17\nresponse ms: 53 53 53 53 53 54 51 54 54\nrequests/s: 95 106 107 104 100 96 93 92 93\ncpu %: 29 32 33 32 30 31 28 30 30\nmemory %: 46 46 45 46 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 17% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 17 17 17 17 17 17\nresponse ms: 57 58 57 57 57 57 56 58 59\nrequests/s: 95 106 107 104 100 96 93 92 93\ncpu %: 35 35 35 35 36 36 32 34 33\nmemory %: 40 41 41 41 40 41 40 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 0 0 0\nresponse ms: 25 25 26 25 23 24 25 25 24\nrequests/s: 66 75 75 73 70 67 65 64 65\ncpu %: 39 38 40 39 39 37 39 35 38\nmemory %: 51 51 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing consistently after 14:30, causing all website calls to fail.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 18 17 17 17 17 17\nresponse ms: 53 53 53 53 53 54 51 54 54\nrequests/s: 95 106 107 104 100 96 93 92 93\ncpu %: 29 32 33 32 30 31 28 30 30\nmemory %: 46 46 45 46 46 46 46 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 17% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 17 17 17 17 17 17\nresponse ms: 57 58 57 57 57 57 56 58 59\nrequests/s: 95 106 107 104 100 96 93 92 93\ncpu %: 35 35 35 35 36 36 32 34 33\nmemory %: 40 41 41 41 40 41 40 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 0 0 0\nresponse ms: 25 25 26 25 23 24 25 25 24\nrequests/s: 66 75 75 73 70 67 65 64 65\ncpu %: 39 38 40 39 39 37 39 35 38\nmemory %: 51 51 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing consistently after 14:30, causing all website calls to fail.",
+     "final": "gateway, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 116,
+   "cause": "wrong setting",
+   "service": "checkout",
+   "answer": {
+    "service": "website",
+    "cause": "slow query",
+    "reason": "The website service shows a 6% error rate with response times slightly slower than normal (52 ms vs 53 ms), but its direct calls to gateway are also failing at the same rate (6% failing). Gateway metrics show similar error rates and normal response times, with no restarts. No other services (catalogue, search, basket, checkout) are reported as failing. The error rate matches the pattern described,"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 1 6 6 6 6 6\nresponse ms: 52 51 52 52 52 53 51 53 51\nrequests/s: 93 96 105 107 108 106 102 98 95\ncpu %: 29 30 29 33 32 30 31 31 29\nmemory %: 46 45 46 46 46 46 46 45 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 6% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 6 6 6 6 6\nresponse ms: 58 57 57 56 57 57 56 57 57\nrequests/s: 93 96 105 107 108 106 102 98 95\ncpu %: 33 36 35 37 37 35 34 34 33\nmemory %: 41 41 41 40 41 40 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:35 info: Reloaded feature flags\n14:37 warn: Cookie without a session, starting a new one\n14:47 info: Reloaded feature flags\n14:49 info: Health check ok"
+      }
+     ],
+     "said": "website, slow query: The website service is experiencing 6% error rate with response times slightly slower than normal, but no underlying service failure is visible in its direct calls or metrics.",
+     "final": "website, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 1 6 6 6 6 6\nresponse ms: 52 51 52 52 52 53 51 53 51\nrequests/s: 93 96 105 107 108 106 102 98 95\ncpu %: 29 30 29 33 32 30 31 31 29\nmemory %: 46 45 46 46 46 46 46 45 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 6% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 6 6 6 6 6\nresponse ms: 58 57 57 56 57 57 56 57 57\nrequests/s: 93 96 105 107 108 106 102 98 95\ncpu %: 33 36 35 37 37 35 34 34 33\nmemory %: 41 41 41 40 41 40 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:35 info: Reloaded feature flags\n14:37 warn: Cookie without a session, starting a new one\n14:47 info: Reloaded feature flags\n14:49 info: Health check ok"
+      }
+     ],
+     "said": "website, slow query: The website is experiencing increased response times (52 ms vs normal 53 ms) and 6% error rate, which aligns with slow queries or connection issues in downstream services.",
+     "final": "website, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 1 6 6 6 6 6\nresponse ms: 52 51 52 52 52 53 51 53 51\nrequests/s: 93 96 105 107 108 106 102 98 95\ncpu %: 29 30 29 33 32 30 31 31 29\nmemory %: 46 45 46 46 46 46 46 45 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 6% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 1 6 6 6 6 6\nresponse ms: 58 57 57 56 57 57 56 57 57\nrequests/s: 93 96 105 107 108 106 102 98 95\ncpu %: 33 36 35 37 37 35 34 34 33\nmemory %: 41 41 41 40 41 40 40 41 40\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:35 info: Reloaded feature flags\n14:37 warn: Cookie without a session, starting a new one\n14:47 info: Reloaded feature flags\n14:49 info: Health check ok"
+      }
+     ],
+     "said": "catalogue, slow query: The website is experiencing increased error rate and slightly slower response times due to a slow query in the catalogue service that's being called during high traffic.",
+     "final": "website, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 120,
+   "cause": "slow query",
+   "service": "accounts-db",
+   "answer": {
+    "service": "gateway",
+    "cause": "slow query",
+    "reason": "gateway slow query"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 2 1 3 4 5 4 4 5\nresponse ms: 52 53 51 71 77 128 125 74 131\nrequests/s: 107 96 92 94 97 102 106 108 108\ncpu %: 31 29 29 30 29 29 31 31 31\nmemory %: 45 46 46 46 46 46 45 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 4 5 4 4 5\nresponse ms: 56 57 57 87 97 182 178 95 186\nrequests/s: 107 96 92 94 97 102 106 108 108\ncpu %: 35 33 35 33 34 37 34 38 35\nmemory %: 40 41 41 41 41 40 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 0 0 1 0 1 0\nresponse ms: 23 24 26 23 25 24 24 23 24\nrequests/s: 75 67 64 66 68 71 74 75 76\ncpu %: 41 36 35 39 38 39 38 37 38\nmemory %: 51 51 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is experiencing increased latency and errors due to slow queries from the catalogue service, causing the website's response time to exceed normal levels and increasing error rates.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 2 1 3 4 5 4 4 5\nresponse ms: 52 53 51 71 77 128 125 74 131\nrequests/s: 107 96 92 94 97 102 106 108 108\ncpu %: 31 29 29 30 29 29 31 31 31\nmemory %: 45 46 46 46 46 46 45 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 4 5 4 4 5\nresponse ms: 56 57 57 87 97 182 178 95 186\nrequests/s: 107 96 92 94 97 102 106 108 108\ncpu %: 35 33 35 33 34 37 34 38 35\nmemory %: 40 41 41 41 41 40 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 0 0 1 0 1 0\nresponse ms: 23 24 26 23 25 24 24 23 24\nrequests/s: 75 67 64 66 68 71 74 75 76\ncpu %: 41 36 35 39 38 39 38 37 38\nmemory %: 51 51 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is experiencing high latency and errors due to slow database queries from catalogue, causing the website to exceed response times.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 2 1 3 4 5 4 4 5\nresponse ms: 52 53 51 71 77 128 125 74 131\nrequests/s: 107 96 92 94 97 102 106 108 108\ncpu %: 31 29 29 30 29 29 31 31 31\nmemory %: 45 46 46 46 46 46 45 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 4% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 3 4 5 4 4 5\nresponse ms: 56 57 57 87 97 182 178 95 186\nrequests/s: 107 96 92 94 97 102 106 108 108\ncpu %: 35 33 35 33 34 37 34 38 35\nmemory %: 40 41 41 41 41 40 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 1 0 0 0 1 0 1 0\nresponse ms: 23 24 26 23 25 24 24 23 24\nrequests/s: 75 67 64 66 68 71 74 75 76\ncpu %: 41 36 35 39 38 39 38 37 38\nmemory %: 51 51 51 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is experiencing high latency and errors due to slow database queries from catalogue, causing the website to exceed response times.",
+     "final": "gateway, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 124,
+   "cause": "traffic spike",
+   "service": "login",
+   "answer": {
+    "service": "catalogue",
+    "cause": "slow query",
+    "reason": "The catalogue service shows intermittent errors (1-2% error rate) and increasing CPU/memory usage during the traffic spike, which aligns with the observed slowdown in response times and website errors. The website's error rate and response time increase correlate with catalogue's rising CPU and memory, suggesting catalogue is the bottleneck."
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 18 37 38 37 37 35 34\nresponse ms: 54 53 66 83 82 81 82 81 76\nrequests/s: 95 94 103 106 108 107 104 100 97\ncpu %: 31 31 32 30 31 33 29 30 29\nmemory %: 46 46 45 46 46 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 35% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 17 37 37 37 36 35 34\nresponse ms: 58 58 78 106 105 107 105 104 95\nrequests/s: 95 94 103 106 108 107 104 100 97\ncpu %: 35 34 37 36 35 34 37 36 36\nmemory %: 40 40 41 41 41 41 40 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 1 0 1\nresponse ms: 24 25 25 22 23 25 25 24 25\nrequests/s: 66 66 72 74 76 75 73 70 68\ncpu %: 36 39 39 39 41 38 39 37 36\nmemory %: 51 51 50 51 50 51 51 50 50\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, slow query: The catalogue service is experiencing intermittent errors (1-2% error rate) due to a slow database query, causing the website to time out and increase response times from 52 ms to 79 ms.",
+     "final": "catalogue, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 18 37 38 37 37 35 34\nresponse ms: 54 53 66 83 82 81 82 81 76\nrequests/s: 95 94 103 106 108 107 104 100 97\ncpu %: 31 31 32 30 31 33 29 30 29\nmemory %: 46 46 45 46 46 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 35% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 17 37 37 37 36 35 34\nresponse ms: 58 58 78 106 105 107 105 104 95\nrequests/s: 95 94 103 106 108 107 104 100 97\ncpu %: 35 34 37 36 35 34 37 36 36\nmemory %: 40 40 41 41 41 41 40 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 1 0 1\nresponse ms: 24 25 25 22 23 25 25 24 25\nrequests/s: 66 66 72 74 76 75 73 70 68\ncpu %: 36 39 39 39 41 38 39 37 36\nmemory %: 51 51 50 51 50 51 51 50 50\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, slow query: The catalogue service is experiencing intermittent errors (1% error rate) that cause the website to fail when it calls catalogue, and the increased load from the website's traffic spike is causing catalogue's CPU and memory to rise significantly, leading to slower response times and eventual timeouts.",
+     "final": "catalogue, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 18 37 38 37 37 35 34\nresponse ms: 54 53 66 83 82 81 82 81 76\nrequests/s: 95 94 103 106 108 107 104 100 97\ncpu %: 31 31 32 30 31 33 29 30 29\nmemory %: 46 46 45 46 46 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 35% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 17 37 37 37 36 35 34\nresponse ms: 58 58 78 106 105 107 105 104 95\nrequests/s: 95 94 103 106 108 107 104 100 97\ncpu %: 35 34 37 36 35 34 37 36 36\nmemory %: 40 40 41 41 41 41 40 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 0 1 0 0 1 0 1\nresponse ms: 24 25 25 22 23 25 25 24 25\nrequests/s: 66 66 72 74 76 75 73 70 68\ncpu %: 36 39 39 39 41 38 39 37 36\nmemory %: 51 51 50 51 50 51 51 50 50\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, slow query: The catalogue service is experiencing intermittent errors (1% error rate) that cause the website to fail when it calls catalogue, and the increased load from the website's traffic spike is causing catalogue's CPU and memory to rise significantly, leading to slower response times and eventual timeouts.",
+     "final": "catalogue, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 128,
+   "cause": "memory leak",
+   "service": "checkout",
+   "answer": {
+    "service": "gateway",
+    "cause": "slow query",
+    "reason": "gateway"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 12 2 1 2 1 2\nresponse ms: 52 52 54 57 54 53 56 54 56\nrequests/s: 101 92 96 100 104 107 108 106 103\ncpu %: 29 29 29 29 30 32 32 32 30\nmemory %: 46 46 46 45 46 46 45 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 3% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 12 2 1 2 1 2\nresponse ms: 56 57 60 65 61 57 64 58 63\nrequests/s: 101 92 96 100 104 107 108 106 103\ncpu %: 37 32 34 34 37 37 35 37 35\nmemory %: 40 40 40 41 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "logs",
+       "service": "website",
+       "result": "14:11 info: Health check ok\n14:21 info: Finished scheduled clean-up\n14:24 warn: Clock drift of 40 ms corrected\n14:31 info: Health check ok"
+      }
+     ],
+     "said": "gateway, slow query: The gateway service is experiencing increased latency and error rates, causing the website to fail and slow down.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 12 2 1 2 1 2\nresponse ms: 52 52 54 57 54 53 56 54 56\nrequests/s: 101 92 96 100 104 107 108 106 103\ncpu %: 29 29 29 29 30 32 32 32 30\nmemory %: 46 46 46 45 46 46 45 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 3% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 12 2 1 2 1 2\nresponse ms: 56 57 60 65 61 57 64 58 63\nrequests/s: 101 92 96 100 104 107 108 106 103\ncpu %: 37 32 34 34 37 37 35 37 35\nmemory %: 40 40 40 41 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 0 0 0 1 0 1\nresponse ms: 24 24 25 23 25 23 24 24 24\nrequests/s: 71 64 67 70 73 75 76 74 72\ncpu %: 38 36 37 37 38 41 39 40 37\nmemory %: 51 50 50 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, connections used up: The catalogue service is experiencing intermittent errors (1% error rate) that cause the website to fail when it calls catalogue, and the increased load from the website's traffic spike is causing the catalogue's CPU and memory to rise, potentially leading to timeouts or slow responses.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 12 2 1 2 1 2\nresponse ms: 52 52 54 57 54 53 56 54 56\nrequests/s: 101 92 96 100 104 107 108 106 103\ncpu %: 29 29 29 29 30 32 32 32 30\nmemory %: 46 46 46 45 46 46 45 46 46\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 3% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 2 12 2 1 2 1 2\nresponse ms: 56 57 60 65 61 57 64 58 63\nrequests/s: 101 92 96 100 104 107 108 106 103\ncpu %: 37 32 34 34 37 37 35 37 35\nmemory %: 40 40 40 41 41 41 41 40 41\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 0 0 1 0 0 0 1 0 1\nresponse ms: 24 24 25 23 25 23 24 24 24\nrequests/s: 71 64 67 70 73 75 76 74 72\ncpu %: 38 36 37 37 38 41 39 40 37\nmemory %: 51 50 50 50 51 51 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "catalogue, connections used up: The catalogue service is experiencing intermittent errors that cause the website to fail.",
+     "final": "gateway, slow query"
+    }
+   ],
+   "model_calls": 18
+  },
+  {
+   "seed": 132,
+   "cause": "provider down",
+   "service": "bank-api",
+   "answer": {
+    "service": "gateway",
+    "cause": "slow query",
+    "reason": "gateway slow query"
+   },
+   "service_right": false,
+   "right": false,
+   "team": [
+    {
+     "who": "Ana",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 1 16 16 16 16 16 16\nresponse ms: 53 51 52 124 126 125 125 127 126\nrequests/s: 108 100 93 92 94 97 102 106 107\ncpu %: 30 31 28 31 29 31 29 30 31\nmemory %: 46 45 46 45 46 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 16 16 16 16 16 16\nresponse ms: 58 56 56 179 179 178 179 179 180\nrequests/s: 108 100 93 92 94 97 102 106 107\ncpu %: 37 37 36 33 33 35 37 35 37\nmemory %: 41 41 41 41 41 40 41 41 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 0 1 0 0 0 1\nresponse ms: 26 22 23 24 23 24 25 24 24\nrequests/s: 76 70 65 64 66 68 71 74 75\ncpu %: 40 37 38 35 39 39 38 39 38\nmemory %: 51 50 50 51 51 50 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing after 14:30, causing all downstream services (website, catalogue, search, basket, checkout) to appear broken, even though catalogue is still functioning.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Joon",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 1 16 16 16 16 16 16\nresponse ms: 53 51 52 124 126 125 125 127 126\nrequests/s: 108 100 93 92 94 97 102 106 107\ncpu %: 30 31 28 31 29 31 29 30 31\nmemory %: 46 45 46 45 46 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 16 16 16 16 16 16\nresponse ms: 58 56 56 179 179 178 179 179 180\nrequests/s: 108 100 93 92 94 97 102 106 107\ncpu %: 37 37 36 33 33 35 37 35 37\nmemory %: 41 41 41 41 41 40 41 41 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 0 1 0 0 0 1\nresponse ms: 26 22 23 24 23 24 25 24 24\nrequests/s: 76 70 65 64 66 68 71 74 75\ncpu %: 40 37 38 35 39 39 38 39 38\nmemory %: 51 50 50 51 51 50 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing after 14:30, causing all downstream services to appear broken, even though catalogue is still healthy.",
+     "final": "gateway, slow query"
+    },
+    {
+     "who": "Femi",
+     "looks": [
+      {
+       "tool": "metrics",
+       "service": "website",
+       "result": "website, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 2 1 1 16 16 16 16 16 16\nresponse ms: 53 51 52 124 126 125 125 127 126\nrequests/s: 108 100 93 92 94 97 102 106 107\ncpu %: 30 31 28 31 29 31 29 30 31\nmemory %: 46 45 46 45 46 46 46 46 45\nrestarts: none"
+      },
+      {
+       "tool": "calls",
+       "service": "website",
+       "result": "In the last 10 minutes\nwebsite calls gateway: 16% of calls failing"
+      },
+      {
+       "tool": "metrics",
+       "service": "gateway",
+       "result": "gateway, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 1 1 16 16 16 16 16 16\nresponse ms: 58 56 56 179 179 178 179 179 180\nrequests/s: 108 100 93 92 94 97 102 106 107\ncpu %: 37 37 36 33 33 35 37 35 37\nmemory %: 41 41 41 41 41 40 41 41 40\nrestarts: none"
+      },
+      {
+       "tool": "metrics",
+       "service": "catalogue",
+       "result": "catalogue, at 14:05 14:20 14:30 14:35 14:40 14:45 14:50 14:55 14:59\nerror rate %: 1 0 0 0 1 0 0 0 1\nresponse ms: 26 22 23 24 23 24 25 24 24\nrequests/s: 76 70 65 64 66 68 71 74 75\ncpu %: 40 37 38 35 39 39 38 39 38\nmemory %: 51 50 50 51 51 50 51 51 51\nrestarts: none"
+      }
+     ],
+     "said": "gateway, slow query: The gateway is failing after 14:30, causing all downstream services to appear broken, even though catalogue is still healthy.",
+     "final": "gateway, slow query"
+    }
+   ],
+   "model_calls": 18
+  }
+ ]
+}
