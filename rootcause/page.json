@@ -1,0 +1,42 @@
+{
+ "findings": [
+  [
+   "No team beat one agent working alone",
+   "One agent solved 43 of 108 outages. Three specialists with a lead solved 37, and a relay passing notes solved 41. Those gaps are small enough to be luck."
+  ],
+  [
+   "Splitting the work and voting was far worse",
+   "Three agents who each look for themselves and then vote solved 12 of 108. They share the same twelve looks, so each gets four, and four is rarely enough to follow a fault to its source."
+  ],
+  [
+   "Three times the work bought nothing",
+   "Giving every voter a full budget only brought the score back to 40 of 108, level with one agent that did a third of the looking."
+  ],
+  [
+   "Copies of one model agree with each other",
+   "After comparing notes, three Qwens gave the same answer in 36 of 36 outages. A vote can only correct mistakes that the voters don't share."
+  ],
+  [
+   "Mixing models didn't fix that",
+   "A team of three different models solved 14 of 36 as a relay and 10 of 36 by voting. Its strongest member, Qwen, solved 24 of 36 alone."
+  ],
+  [
+   "A short script beat them all",
+   "Follow the failing calls down to the last service in trouble, then match its log against a list of known phrases. That solves 31 of 36. It was written by someone who knew how this shop breaks, so read it as what a good runbook is worth."
+  ]
+ ],
+ "how": [
+  "The shop is a simulation of 16 services that call each other. When one breaks, everything above it starts failing too, so the loudest service is usually a victim. Blaming it solves only 4 of 36.",
+  "There are nine kinds of outage, such as a full disk, an expired certificate or a bad release. The true cause is known, so every answer can be marked. It counts only if the service and the cause are both right.",
+  "Every team gets the same total: twelve looks at metrics, logs, failing calls or recent changes. Otherwise a team could win just by looking more. One extra set-up breaks that rule on purpose, to show what a bigger budget is worth.",
+  "The models are Gemma 4 E4B, Granite 4.2 3B and Qwen3.5 4B, all open and running on GitHub's free machines. The mixed team uses one of each.",
+  "Prompts were settled on nine practice outages. The 36 here were run once, after that. The mixed team has no full-budget result: three models with long notes ran out of memory on the free machines. Slices that crashed when a model wrote a garbled request were repeated; a request garbled three times in a row now costs that agent its turn.",
+  "Limits: one simulated shop, small models, 36 outages. Larger models, or outages too big for one agent to read, could favour teams."
+ ],
+ "start": {
+  "case": 5,
+  "setup": "alone",
+  "team": 2
+ },
+ "headline": "One agent alone found the cause in 43 of 108 outages. No team of agents did better."
+}

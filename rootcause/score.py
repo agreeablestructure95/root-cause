@@ -23,6 +23,7 @@ def export(folder, to, which="held-out"):
            "rules": {k: {"title": title, **tally([mark(shop, f(shop)[0]) for shop in shops])} for k, (title, f) in RULES.items()}, "against_alone": {s: paired([dict(r, seed=(t, r["seed"])) for (t, x), rows in runs.items() if x == "alone" for r in rows], [dict(r, seed=(t, r["seed"])) for (t, x), rows in runs.items() if x == s and "+" not in t for r in rows]) for s in ids if s != "alone"},
            "cases": [{"seed": s.seed, "cause": s.kind, "service": s.where, "alert": alert(s).split(". ", 1)[1], "errors": {n: [round(100 * v) for v in s.metrics[n]["errors"]] for n in NAMES}} for s in shops], "grid": {f"{t}|{s}": [[r["right"], r["service_right"]] for r in rows] for (t, s), rows in runs.items()}}
     for (t, s), rows in runs.items(): (to / f"{teams.index(t)}-{s}.json").write_text(json.dumps([{"answer": r["answer"], "right": r["right"], "service_right": r["service_right"], "team": r["team"]} for r in rows], ensure_ascii=False, separators=(",", ":")), "utf8")
+    words = pathlib.Path(__file__).parent / "page.json"; out.update(json.loads(words.read_text("utf8")) if words.exists() else {})      # the text on the page
     (to / "results.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf8"); return out
 if __name__ == "__main__":
     o = export(*sys.argv[1:4])
