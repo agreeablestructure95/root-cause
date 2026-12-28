@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Root Cause: is a team of AI agents better than one?</title>
-<meta name="description" content="A simulated online shop breaks 36 times. Watch AI agents hunt for the cause, alone and in teams, and see who gets it right.">
+<meta name="description" content="A simulated online shop breaks 36 times. Ride along as AI agents hunt for the cause, alone and in teams, and see who gets it right.">
 <link rel="canonical" href="https://agreeablestructure95.github.io/root-cause/">
 <meta property="og:title" content="Root Cause"><meta property="og:description" content="When an online shop breaks, does a team of AI agents find the cause better than one?"><meta property="og:image" content="https://agreeablestructure95.github.io/root-cause/share.png"><meta property="og:url" content="https://agreeablestructure95.github.io/root-cause/"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1012"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/hammersmith.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/cabin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="data/results.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
 </head>
 <body>
-<header><h1>Root Cause</h1><p class="lead">An online shop breaks. AI agents have to find out why. <span id="headline"></span></p></header>
-<main>
-  <section id="watch" aria-labelledby="w">
-    <h2 id="w">Follow an outage</h2>
-    <div class="pick"><label>What broke<select id="case"></select></label><label>Who is on call<select id="setup"></select></label><label>Which AI<select id="team"></select></label></div>
-    <div class="mapbox"><svg id="map" role="img" aria-label="Map of the shop's services"></svg>
-      <div class="time"><button id="play" aria-label="Play the hour">Play</button><input id="t" type="range" min="0" max="59" value="59" aria-label="Time"><output id="clock"></output></div>
-      <p class="key"><span class="dot"></span> A red station is failing. The bigger the red, the more requests fail. A flag marks where the trouble really started.</p></div>
-    <div class="two"><div><h3 id="looks-title"></h3><ol id="looks"></ol></div><div><div id="verdict"></div><div id="said"></div></div></div>
+<header class="hall">
+  <div class="sign"><h1>Root Cause</h1><p>An online shop breaks. AI agents ride out to find why. <span id="headline"></span></p></div>
+  <section class="board" aria-labelledby="b">
+    <div class="boardhead"><h2 id="b">Departures</h2><div class="who" role="group" aria-label="Who goes" id="setups"></div><div class="who small" role="group" aria-label="Which AI" id="teams"></div></div>
+    <div class="cols" aria-hidden="true"><span>No.</span><span>What broke</span><span>Where</span><span>Result</span></div>
+    <ol id="rows" tabindex="0" aria-label="All 36 outages. Pick one to follow the search."></ol>
   </section>
-  <section aria-labelledby="r"><h2 id="r">One agent or a team?</h2><p id="r-note"></p><div id="bars"></div><div id="findings"></div></section>
-  <section aria-labelledby="g"><h2 id="g">All 36 outages</h2><p>Filled: service and cause both right. Half: right service, wrong cause. Tap one to follow it.</p><div id="grid"></div></section>
-  <section aria-labelledby="h"><h2 id="h">How the test works</h2><div class="prose" id="how"></div></section>
+</header>
+<main>
+  <section class="line" aria-label="The search on the map">
+    <div class="poster"><svg id="map" role="img" aria-label="Map of the shop's services, with the search travelling along it"></svg><p class="key"><i></i>A red station is failing. The flag marks where the trouble really started.</p></div>
+    <div class="carriage" aria-live="polite"><p id="who"></p><h2 id="stop"></h2><pre id="saw"></pre><div id="ticket" hidden></div>
+      <div class="drive"><button id="back" aria-label="Previous stop">‹</button><button id="play"></button><button id="next" aria-label="Next stop">›</button></div></div>
+  </section>
+  <section class="track" aria-labelledby="r"><h2 id="r">How far each crew got</h2><div id="track"></div><p id="r-note"></p></section>
+  <section class="notices" aria-label="What I found"><div id="findings"></div></section>
+  <section class="small-print" aria-labelledby="h"><h2 id="h">How the test works</h2><div id="how"></div></section>
 </main>
 <footer><p>Built by <a href="https://agreeablestructure95.github.io/">Siddharth T. Selvan</a>. <a href="https://github.com/agreeablestructure95/root-cause">Code, every raw run and the limits</a>.</p></footer>
 <noscript><p>This page needs JavaScript. The results are also in the <a href="https://github.com/agreeablestructure95/root-cause">README</a>.</p></noscript>
